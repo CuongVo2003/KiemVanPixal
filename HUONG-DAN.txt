@@ -1,0 +1,39 @@
+KIẾM VÂN   •   TRÚC KHÊ
+Bản chơi thử 0.4 cho Windows x64
+
+Giải nén cả thư mục, giữ KiemVan.exe và KiemVan.pck cạnh nhau.
+Mở KiemVan.exe và nhấn Enter để vào làng.
+
+Trưởng làng đứng bên cây đào cạnh cầu đỏ. Lại gần rồi nhấn E.
+Qua cầu về bên phải, hạ Xích Diệm Lang và trở về gặp trưởng làng.
+A Liên đứng ở phía tây, gần hiệu thuốc. Nói chuyện với cô để hồi phục.
+
+W A S D hoặc phím mũi tên    Di chuyển
+E hoặc Enter                 Trò chuyện, sang lời thoại tiếp theo
+J hoặc chuột trái            Đánh nhẹ
+K hoặc chuột phải            Đánh nặng, phản kích sau khi né đúng lúc
+Space                        Né theo hướng di chuyển
+Q                            Vân Trảm, tiêu hao 40 linh lực
+1 / 2 / 3 / 4                Góc thấp / góc gốc / góc cao / HD-2D
+Lăn chuột lên / xuống        Nâng / hạ góc máy một nấc
+Esc                          Tạm dừng hoặc đóng lời thoại
+M                            Bật hoặc tắt âm thanh
+F11                          Chuyển cửa sổ và toàn màn hình
+
+Bạn có thể đổi góc nhìn khi đang di chuyển hoặc chiến đấu.
+Góc 4 là góc máy mặc định. Dùng góc 1 để ngắm làng và góc 3 để
+quan sát tầm vồ của yêu lang. Camera giữ lựa chọn khi thử lại sau khi thua.
+
+Thanh đỏ là sinh lực, xanh lam là linh lực và xanh lá là thể lực.
+Nhấn J ba lần liên tiếp để nối đòn. Đòn thứ ba khiến yêu lang khựng lại.
+Đánh thường trúng đích giúp hồi linh lực. Vân Trảm bay theo hướng xuất kiếm.
+Đòn nặng có thời gian vung kiếm dài.
+Khi vùng đỏ xuất hiện, đợi yêu lang sắp vồ rồi né. Tranh thủ phản công
+bằng K khi hiện thanh Phản kích. Kiếm tự hướng về yêu lang khi ở gần.
+
+Trong lúc tạm dừng, nhấn R để bật tắt rung, F để giảm chớp sáng hoặc X để thoát.
+Sau khi bị hạ, nhấn Enter để thử lại ở đầu cầu phía đông.
+Sau khi hoàn thành, nhấn Enter để chơi lại từ đầu hoặc Esc để thoát.
+
+Trò chơi chạy ngoại tuyến. Bản demo không lưu tiến trình khi thoát.
+Phát triển bằng Godot 4.8. Xem Godot-LICENSES.txt trong thư mục game.
