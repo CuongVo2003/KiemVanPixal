@@ -18,6 +18,10 @@ var source := profile
 var progress := 1.0
 var hint_time := 0.0
 var atmosphere: Environment
+var duel:=0.
+var traverse:=false
+var lens_boost:=0.
+var climbing:=0.
 
 func select_view(index: int, immediate := false) -> void:
 	var next := clampi(index, View.LOW, View.JOURNEY)
@@ -44,8 +48,14 @@ func follow(dt: float, center: Vector3, opening: float, shake: float, sky: Textu
 	# The dolly keeps the sword at a readable scale as perspective flattens.
 	var half_height := lerpf(16.4*tan(deg_to_rad(17.)),5.06,travel)
 	var lens := 34.0 if profile.y<=16.4 else rad_to_deg(2.*atan(half_height/profile.y))
-	fov = lens * (1. + opening * opening * .36)
+	var blend:=1.-exp(-dt*6.)
+	lens_boost=lerpf(lens_boost,clampf((duel-3.)*.058,0.,.34),blend)
+	climbing=lerpf(climbing,1. if traverse else 0.,blend)
+	fov=lens*(1.+opening*opening*.36+lens_boost+.055*climbing)
 	var anchor := Vector3(center.x, profile.z + center.y * lerpf(.57,.93,high), center.z*profile.w)
+	var follow_height:=maxf(climbing,smoothstep(3.5,8.,-center.z))
+	anchor.z=lerpf(anchor.z,center.z,follow_height)
+	anchor.y=lerpf(anchor.y,profile.z+center.y,follow_height)
 	position = anchor + basis.z * profile.y
 	position += Vector3(randf_range(-shake,shake),randf_range(-shake,shake),0)
 	sky.size.y = 490.0 + 220.0*low

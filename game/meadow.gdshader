@@ -1,5 +1,7 @@
 shader_type spatial;
 render_mode cull_disabled;
+#include "res://game/sunlight.gdshaderinc"
+#include "res://game/ground_light.gdshaderinc"
 uniform sampler2D earth: source_color, repeat_enable, filter_nearest_mipmap;
 uniform sampler2D turf: source_color, repeat_enable, filter_nearest_mipmap;
 uniform sampler2D paving: source_color, repeat_enable, filter_nearest_mipmap;
@@ -29,6 +31,9 @@ void fragment(){
 	road=min(road,length((p-vec2(-3.4,-1.))*vec2(.72,1.))-.58);
 	road=min(road,length((p-vec2(11.,.1))*vec2(.67,1.))-1.65);
 	road=min(road,abs(p.x+9.5)+max(0.,p.y)*.7+.27);
+	road=min(road,abs(p.x-8.1)+max(0.,p.y+3.45));
+	road=min(road,abs(p.x+4.74)+max(0.,1.-p.y));
+	road=min(road,abs(p.x+1.)+max(0.,p.y+1.));
 	float bank=abs(p.x-3.-.58*sin(p.y*.63));
 	float irregular=variation-.5;
 	float border=road+irregular*1.64;
@@ -51,8 +56,7 @@ void fragment(){
 	float wet=1.-smoothstep(-.31,.025,pos.y+.06*irregular);
 	base=mix(base,litter*vec3(.51,.78,1.14),wet);
 	float pockets=texture(contacts,(p+vec2(20.,12.))/vec2(44.,24.)).r;
-	float shadow=smoothstep(.47,.74,n(p*.8+TIME*.014)+medium*.105);
-	base*=mix(vec3(1.),vec3(.59,.77,.82),shadow*.72);
+	base*=dapple(pos)*ground_light(pos);
 	ALBEDO=base*mix(vec3(1.),vec3(.24,.32,.42),pockets);
 	ROUGHNESS=mix(.93,.45,wet);
 	SPECULAR=.19;

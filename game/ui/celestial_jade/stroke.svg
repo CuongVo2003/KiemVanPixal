@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="180" viewBox="0 0 520 90">
+<defs>
+<linearGradient id="gold" x2="0" y2="1">
+<stop stop-color="#fff5cf"/><stop offset=".25" stop-color="#dba455"/><stop offset=".58" stop-color="#ffedac"/><stop offset="1" stop-color="#b57a37"/>
+</linearGradient>
+<linearGradient id="jade" x2=".35" y2="1">
+<stop stop-color="#137372"/><stop offset=".49" stop-color="#9cffe0"/><stop offset=".66" stop-color="#28b495"/><stop offset="1" stop-color="#104f51"/>
+</linearGradient>
+</defs>
+<defs><linearGradient id="ink"><stop stop-color="#fff" stop-opacity=".02"/><stop offset=".12" stop-color="#fff" stop-opacity=".86"/><stop offset=".47" stop-color="#fff"/><stop offset=".8" stop-color="#fff" stop-opacity=".94"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<g fill="url(#ink)"><path d="M0 20L77 15L47 11L160 7L125 4L417 7L492 12L459 15L516 22L503 27L520 30L498 38L517 40L502 51L515 56L483 67L508 68L424 75L449 78L249 82L293 85L45 77L66 72L3 63L15 52L0 44L18 40L4 33L28 27Z"/><path d="M20 15Q203 -9 475 9Q134 0 20 15M13 74L266 89L73 81M390 80L504 74L405 84Z" opacity=".54"/></g>
+</svg>

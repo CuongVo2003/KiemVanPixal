@@ -1,0 +1,27 @@
+{
+  "atlas": {
+    "tool": "ImageGen",
+    "references": [
+      "art/p1.png",
+      "art/p2.png"
+    ],
+    "prompt": "Create a square production portrait atlas for an original xianxia pixel art RPG, exactly 4 equal square cells (2x2 no separators). Transparent background, no decorations, no framing, no letters. In each quadrant one head and shoulders, equal scale, facing slightly right, waist cropped cleanly within cell, with empty transparent margin between each portrait, jewelry and hair fully visible. Pixel art hand-placed pixel clusters and strong pixel outlines as a 96x96 pixel game portrait. Warm directional sunlight, richly shaded, dramatic anime wuxia expression. Top two portraits are expressions of the same elderly village elder from reference 1: long silky white beard, white hair topknot, warm tan skin, ochre golden scarf over a brown embroidered robe, pronounced wrinkles. Top left anxious furrowed brow and serious, top right smiling with relief, laughing eyes. Bottom row is the same young adult female herbalist from reference 2: black hair in a bun adorned with gold and peach flower hairpins, red and soft peach robes with embroidered gold trim and jade necklace, loose hair flying left. Bottom left concerned and serious, bottom right smiling warmly. One portrait in each cell centered precisely, authentic pixel art not smooth.",
+    "output": "art/portraits90.png"
+  },
+  "music": {
+    "tool": "Sound",
+    "seconds": 64,
+    "caption": {
+      "description": "Original instrumental background score for a poetic Chinese xianxia fantasy RPG village beside a flowing stream. Spacious intimate guqin and delicate plucked pipa phrases at 60 bpm, warm soft low strings and an airy bamboo xiao flute answering in the middle, subtle wooden taps. Quiet jade morning, wistful discovery, gradually lift to a gently hopeful cadence then return to the opening sustained tonic and plucked texture. Seamless loop at 64 seconds, similar room and harmony at both ends, no loud hits, no speech, no vocals, no environmental sound.",
+      "instruments": [
+        "guqin",
+        "xiao",
+        "pipa",
+        "strings"
+      ]
+    },
+    "original": "source/TrucKhe90.wav",
+    "loop": "art/TrucKhe90.ogg",
+    "processing": "FFmpeg Vorbis q5. Retain 2..62s then crossfade 62..64s over 0..2s with linear fades."
+  }
+}

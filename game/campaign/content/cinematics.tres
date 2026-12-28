@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="" format=3]
+[ext_resource type="Script" path="res://game/campaign/content/catalog.gd" id="1"]
+[resource]
+script = ExtResource("1")
+data = {
+  "opening": {
+    "trigger": "new_game",
+    "skippable": true,
+    "subtitles": [
+      "Giữa trận chiến của chính đạo và ma tu, Vạn Đạo Thiên Thư nứt vỡ.",
+      "Một mảnh vỡ rơi xuống Trái Đất. Một thiếu niên chạm vào nó.",
+      "Ánh sáng vụt tắt. Hắn đã rời Trái Đất, lạc đến Phàm giới.",
+      "Khi tỉnh lại, trước mắt hắn là một thôn nhỏ dưới chân núi."
+    ]
+  },
+  "cave": {
+    "trigger": "cave",
+    "skippable": true,
+    "title": "Sau màn dây leo",
+    "subtitles": [
+      "Dấu chân sói dừng ngay dưới vách đá. Từng chiếc lá trúc bị hút vào một khe hẹp.",
+      "Lâm Vân vạch dây leo. Bên kia lớp đá là một lối đi sâu vào lòng núi.",
+      "“Con sói từ trong đó ra ư? Phải về báo trưởng làng, kẻo có người đi hái thuốc.”"
+    ]
+  },
+  "awakening": {
+    "trigger":"side.jade","title":"Mảnh Thiên Thư","skippable":true,
+    "subtitles":[
+      "Ba ấn sáng lên. Mảnh vỡ trong tay Lâm Vân ấm dần. Một hàng chữ hiện trên mặt ngọc.",
+      "“Chậm một nhịp…” Lần này, hắn cảm thấy một luồng khí mảnh như sợi tơ qua lòng bàn tay.",
+      "Thiên Thư đã thức tỉnh. Vào vòng đồng giữa hang, nhấn N để lắng nghe nhịp nước."
+    ]
+  },
+  "first_breath": {
+    "trigger":"vol1.mortal","title":"Sơn dã phàm nhân  ·  Hết Chương 1","skippable":true,
+    "subtitles":[
+      "Luồng khí không còn tan đi. Nó lặng lẽ theo từng nhịp thở, tụ về Khí Hải.",
+      "Lâm Vân mở mắt. Từ hôm được lão hái thuốc cứu về, đây là lần đầu hắn nghe rõ đến thế tiếng gió trong rừng trúc.",
+      "Đã dẫn khí nhập thể  ·  Luyện Khí"
+    ]
+  },
+  "exam": {
+    "trigger":"vol1.exam","title":"Chương 2  ·  Thanh Vân Tiên Tông","skippable":true,
+    "subtitles":["Sương tan ở bến Trúc Khê. Từng người bước lên theo tiếng gọi tên.","“Lâm Vân!” Hắn siết nhẹ tấm thẻ tre rồi bước ra khỏi hàng.","Khảo hạch ngoại môn bắt đầu."]
+  },
+  "ending": {
+    "trigger": "ending",
+    "skippable": true,
+    "subtitles": [
+      "Thiên Thư mở trang đầu. Tinh tú nối thành một tấm bản đồ.",
+      "Nơi sâu thẳm giữa các vì sao, một ánh mắt chợt mở."
+    ]
+  }
+}

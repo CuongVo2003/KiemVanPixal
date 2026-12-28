@@ -14,12 +14,15 @@ var dodge=false
 var skill=false
 var combo_seen=false
 var counter_seen=false
+var capture=false
+const SHOTS={180:"dialogue",340:"crossing",390:"dodge",660:"return",820:"victory"}
 
 func _initialize():
 	await process_frame
 	g=load("res://game/village.tscn").instantiate()
 	root.add_child(g)
 	current_scene=g
+	capture="capture" in OS.get_cmdline_user_args() and DisplayServer.get_name()!="headless"
 	process_frame.connect(advance)
 
 func press(k,down):
@@ -45,6 +48,11 @@ func walk(x=0,y=0):
 
 func advance():
 	f+=1
+	if capture and SHOTS.has(f):
+		var path=g.QA_DIR+"play-"+SHOTS[f]+".png"
+		if root.get_texture().get_image().save_png(path)!=OK:
+			quit(1)
+			return
 	if g.combo==3: combo_seen=true
 	if g.move=="counter": counter_seen=true
 	if f%30==0: print(f," ",g.mode," ",g.quest," ",g.hero," ",g.enemy," HP ",g.hp," wolf ",g.wolf_hp," ",g.ai," ",g.move)
@@ -68,7 +76,7 @@ func advance():
 			g.sounds.brook.stop()
 		if ended>=81:
 			print("COMPLETE ",f," J ",light," K ",heavy," Q ",skill," dodge ",dodge," triple ",combo_seen," counter ",counter_seen)
-			quit(0)
+			quit(0 if light and heavy and skill and dodge and combo_seen and counter_seen else 1)
 		return
 	if g.mode=="talk":
 		talked+=1
@@ -89,7 +97,7 @@ func advance():
 		if g.nearest()==0:
 			walk()
 			tap(KEY_E)
-		elif absf(g.hero.y)>.26: walk(0,-sign(g.hero.y))
+		elif absf(g.hero.z)>.26: walk(0,-sign(g.hero.z))
 		else: walk(-1,0)
 	elif not combat_started:
 		if g.hero.x<7.6: walk(1,0)

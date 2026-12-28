@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/campaign/regions/thanh_truc.gd" id="1"]
+
+[node name="RungThanhTruc" type="Node3D"]
+script = ExtResource("1")
+region_id = "thanh_truc"
+title = "Thanh Trúc · Nội vi"
+encounter = "red_wolf"
+arena = Rect2(4.06,-2.92,11.38,6.12)
+spawns = {"from_cave":Vector3(12.5,0,-0.92),"west":Vector3(-11,0,0),"retry":Vector3(2.83,0,0),"wolf":Vector3(11.3,0,-0.3)}
+exits = {"enter_cave":{"at":Vector3(13.26,0,-2.6),"target":"ancient_cave","spawn":"mouth","text":"Vào Hang động cổ"},"outer_exit":{"at":Vector3(-13.19,0,0),"target":"outer_grove","spawn":"east","text":"Trở ra ngoại vi"}}
+residents = {}
+plants = {"orchid":Vector3(-9.6,0,2.22),"fern":Vector3(-5.24,0,-4.52),"reed":Vector3(3.32,0,2.46)}
+signs = {"bridge":{"at":Vector3(0,0,0),"lesson":true},"shard":{"at":Vector3(3.43,0,-1.77),"lesson":true},"tracks":{"at":Vector3(-7,0,-0.92),"text":"Xem dấu chân"},"basket":{"at":Vector3(-5.18,0,-5.68),"collect":true,"hidden":true,"text":"Nhặt gùi thuốc"},"strap":{"at":Vector3(-3.26,0,1.79),"collect":true,"hidden":true,"text":"Nhặt quai gùi"},"claw":{"at":Vector3(3.44,0,-1.77),"text":"Xem vết cào"},"cave":{"at":Vector3(13.26,0,-2.6),"text":"Xem khe đá"}}
+walkable = Array[Rect2]([Rect2(-13.88,-3.48,11.66,7.24),Rect2(-6.84,-6.72,3.36,3.4),Rect2(-2.27,-1.28,4.54,2.56),Rect2(2.22,-3.48,13.92,7.24)])

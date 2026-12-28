@@ -1,0 +1,34 @@
+[gd_resource type="Resource" format=3]
+[ext_resource type="Script" path="res://game/campaign/content/catalog.gd" id="1"]
+[resource]
+script = ExtResource("1")
+data = {
+  "hunt": {"title":"Sói xám", "life":145, "silver":6, "message":"Đường lên đồi đã yên  ·  +6 bạc"},
+  "jobs": {
+    "hidden.mushrooms": {
+      "title":"Bữa canh sau mưa", "action":"soup", "actor":"herbalist",
+      "samples":["cap_oak","cap_pine","cap_bank"], "clues":["cây đổ","gốc thông","bờ đông"],
+      "description":"Nấm vàng mọc thành cụm bên thân cây đổ phía tây, dưới gốc thông cạnh chòi và bên bờ nước phía đông. Hái đủ ba cụm, mang về cho lão hái thuốc.",
+      "hint":"Việc ẩn  ·  Bữa canh sau mưa  ·  Nấm %d/3  ·  L",
+      "ready":"Mang 3 cụm nấm về cho lão hái thuốc",
+      "reward_text":"12 bạc và 1 Hồi Nguyên Đan"
+    },
+    "hidden.dew": {
+      "title":"Tờ đơn nhòe mực", "action":"remedies", "actor":"healer",
+      "trigger":"recipe", "samples":["lotus","mist"], "clues":["hồ sen","chòi trúc"],
+      "description":"Nét chữ của A Liên vẫn còn đọc được. Hái linh thảo ở cả hai nơi, cạnh sen ven bờ tây và sau chòi trúc phía bắc. Mang hai nhánh về hiệu thuốc.",
+      "hint":"Việc ẩn  ·  Tờ đơn nhòe mực  ·  %d/2 nơi hái  ·  L",
+      "ready":"Mang 2 linh thảo về hiệu thuốc của A Liên",
+      "reward_text":"10 bạc và 1 Tụ Khí Đan"
+    },
+    "hidden.basket": {
+      "title":"Quai gùi đứt", "actor":"herbalist", "action":"basket_home",
+      "trigger":"basket", "samples":["basket","strap","cord"],
+      "clues":["bên thác","mé nam đầu cầu phía tây (nội vi)","chân chòi trúc (ngoại vi)"],
+      "description":"Gùi còn thơm mùi thuốc, một bên quai đã đứt. Nhặt đoạn quai và tìm dây mây để buộc lại.",
+      "hint":"Quai gùi đứt  ·  %d/3  ·  Nhấn L xem manh mối",
+      "ready":"Đã buộc lại quai gùi. Trả gùi cho lão hái thuốc ở Trúc Khê.",
+      "reward_text":"8 bạc và 1 Hồi Nguyên Đan"
+    }
+  }
+}

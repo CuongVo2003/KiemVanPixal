@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/campaign/regions/home.gd" id="1"]
+
+[node name="NhaHaiThuoc" type="Node3D"]
+script = ExtResource("1")
+region_id = "herbalist_home"
+title = "Nhà lão hái thuốc"
+indoor = true
+spawns = {"from_lane":Vector3(0,0,0.64)}
+exits = {"lane":{"at":Vector3(0,0,2.36),"target":"truc_khe","spawn":"from_home","text":"Ra đường làng"}}
+residents = {}
+plants = {}
+signs = {"window":{"at":Vector3(0,0,-1.67),"text":"Nhìn qua cửa sổ"}}
+walkable = Array[Rect2]([Rect2(-4.9,-2.14,9.8,4.94)])

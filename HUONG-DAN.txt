@@ -1,23 +1,145 @@
 KIẾM VÂN   •   TRÚC KHÊ
-Bản chơi thử 0.4 cho Windows x64
+Bản chơi thử 0.9.0 cho Windows x64
 
 Giải nén cả thư mục, giữ KiemVan.exe và KiemVan.pck cạnh nhau.
 Mở KiemVan.exe và nhấn Enter để vào làng.
 
-Trưởng làng đứng bên cây đào cạnh cầu đỏ. Lại gần rồi nhấn E.
-Qua cầu về bên phải, hạ Xích Diệm Lang và trở về gặp trưởng làng.
-A Liên đứng ở phía tây, gần hiệu thuốc. Nói chuyện với cô để hồi phục.
+QUYỂN I   •   PHÀM TRẦN VẤN ĐẠO
+
+E trò chuyện và tương tác. W / S chọn câu trả lời, E xác nhận.
+P xem lại hội thoại. Esc rời đi. L mở nhật ký và I mở túi đồ.
+Trong sổ, A / D đổi trang, W / S chọn mục, Enter trang bị hoặc dùng đan.
+
+1. Gặp lão hái thuốc phía tây hiệu thuốc rồi gặp trưởng làng bên cầu.
+   Sang bờ đông hạ Xích Diệm Lang và quay về báo công.
+   Đi xuống bậc đá phía nam hiệu thuốc, rẽ phải, lên phía bắc dưới cầu.
+   Nhấn E bên ấn ngọc để vào hang. Giải ba ấn theo lời khắc trong hang.
+   Vòng sáng phía nam dẫn về bến. Dùng N và V để đạt Luyện Khí.
+2. Lên cầu thang cạnh trưởng làng. Nhấn E bên đèn ở sân Thủy Đình
+   để khảo hạch và gia nhập Thanh Vân Tiên Tông. Gặp lại trưởng lão
+   qua đèn để góp linh thảo và đổi cống hiến lấy bùa.
+3. Tìm trận văn phía bắc bãi đấu bờ đông. Nhấn E điều tra rồi G gọi
+   Huyền Lân. Thắng trận, trở lại trận văn và chọn cách xử lý dị biến.
+4. Về thăm lão hái thuốc. Nhờ A Liên sắc thuốc rồi trở về bên lão.
+   Lựa chọn lý do tu tiên. Mọi câu trả lời đều cho phép tiếp tục.
+5. Đạt đủ tu vi và khai huyệt. Vào V và nhấn Enter để đột phá.
+   Demo kết thúc ngay khi đạt Trúc Cơ. Có thể lưu tay trước khi đột phá.
+
+A Liên ở ngay hiệu thuốc. Cô nhận linh thảo cho một nhiệm vụ phụ,
+hồi sức miễn phí và bán đan dược cùng trang bị. Vũ khí, áo và ngọc
+hoặc bùa mang lại các hiệu ứng khác nhau. Hãy trang bị bằng I.
+
+LƯU VÀ TẢI
+
+F5 lưu tay ngoài giao đấu, khi đứng vững và không thực hiện đột phá.
+Game tự lưu riêng tại các mốc nhiệm vụ, giao dịch, khai huyệt và kết thúc.
+Từ màn hình đầu dùng F8 tải tự lưu hoặc F9 tải lưu tay. Khi tạm dừng
+nhấn hai lần cùng phím tải để xác nhận bỏ tiến độ chưa lưu.
+Enter ở màn hình đầu bắt đầu lượt mới. Các mốc mới thay ô tự lưu.
+F10 bật tắt nhạc riêng. M bật tắt toàn bộ âm thanh.
+
+Tu luyện sau khi giải ấn
+
+Nhấn N trên nền bằng phẳng ngoài giao đấu để ngồi thiền. Mỗi nhịp thở
+tự tăng tu vi và cho 1 chân khí. Khi hình thoi đi vào vùng xanh ngọc,
+nhấn E một lần để nhận thêm tu vi. Ngồi thiền tại bến dưới cầu hoặc
+sân Thủy Đình để hấp thu nhanh hơn. N hoặc di chuyển để đứng dậy.
+
+Mở V để xem Tu luyện. Dùng A / D chuyển trang, W / S chọn mục, Enter
+xác nhận. V hoặc Esc đóng sổ. Có thể nhấn N trong sổ để ngồi thiền.
+
+1. Cảnh giới
+   Tích đủ 60 tu vi và mở Khí Hải. Nhấn V rồi Enter, giữ yên một nhịp
+   để lên Luyện Khí. Đạt 130 tu vi, mở tổng cộng 3 huyệt và hoàn thành
+   Phàm tâm vấn đạo để đột phá Trúc Cơ. Giữ yên hết một nhịp.
+   Không có lôi kiếp. Không thể chơi tiếp sau khi kết thúc.
+
+2. Kinh mạch
+   Khởi đầu với 1 chân khí. Mỗi huyệt cần 1 chân khí. Mở Khí Hải trước,
+   sau đó chọn nhánh phục hồi linh lực hoặc nhánh phòng thủ và thể lực.
+
+3. Tâm pháp
+   Dùng Thanh Tâm Quyết để tích tu vi nhanh. Khi đạt Luyện Khí có thể
+   chuyển sang Kiếm Tâm Kinh để tăng sát thương cận chiến. Chỉ dùng một tâm pháp.
+
+4. Đan phòng
+   Đi qua bụi cỏ có hoa vàng để thu linh thảo. Cứ 2 nhịp thiền thu
+   1 linh lộ, 4 nhịp thu 1 linh thảo. Hạ yêu lang và thắng Huyền Lân
+   lần đầu cũng cho nguyên liệu. Enter luyện đan, U dùng viên đang chọn.
+   H dùng nhanh Hồi Nguyên Đan. Tụ Khí Đan tăng gấp đôi tu vi 4 nhịp.
+
+Công pháp và võ kỹ
+
+Nhấn C để thu kiếm. Dùng J liên tiếp để đánh quyền, đá rồi tung chưởng.
+Nhấn C lần nữa để trở lại thế kiếm. K và Q vẫn dùng được ở cả hai thế.
+Giữ F để đỡ đòn phía trước. Nhấn F ngay trước cú vồ rồi nhấn K để phản kích.
+Shift lướt xa bằng khinh công. Dùng Space để né hoàn hảo và phản kích.
+Thanh vàng dưới máu địch đầy sẽ khiến đối thủ mất thế trong chốc lát.
+
+Khi đang rảnh tay, nhấn B để mở Tàng Kinh Các và tạm ngừng trận đấu.
+Dùng W / S chọn chiêu, Enter học hoặc luyện thêm một tầng với 1 ngộ tính.
+Nhấn R, T hoặc Y để trang bị chiêu đã học. B hoặc Esc để đóng sổ.
+Khi giao đấu, nhấn chính phím đó để thi triển. Mặc định R gọi Tam Tài Kiếm,
+T dùng Hàn Triều làm chậm, Y hiện Pháp Tướng tăng sát thương.
+Muốn hồi máu, hãy học Mộc Sinh rồi đánh trúng đối thủ chính.
+Khởi đầu có 4 ngộ tính. Nhận lời trưởng làng trước khi đi trừ yêu để có thêm 2.
+Hạ Xích Diệm Lang nhận 3 điểm, thắng Huyền Lân lần đầu nhận 4 điểm.
+
+Thử thách Huyền Lân
+
+Sau khi nhập môn và xem trận văn, đến bãi đấu phía đông.
+Nhấn G khi có lời nhắc để hồi đầy các thanh tài nguyên và gọi Huyền Lân.
+Tab khóa đối thủ chính. Khi Huyền Lân còn nửa máu, hai ảnh lang xuất hiện.
+Dùng Thạch Giáp hoặc Pháp Tướng khi bị vây. Có thể đỡ đòn vồ và đòn của
+ảnh lang. Vòng tròn đỏ không thể đỡ. Hãy rời vòng hoặc né khi vòng sáng
+chạm viền. Trở về phía làng để rút lui. Có thể nhấn G tại bãi để tái đấu.
+
+Tuyến qua Thác Bạch Vân
+
+Từ vị trí xuất phát, đi sang phải tới chân cầu thang sát trưởng làng.
+Đi lên (W) đến sân Thủy Đình. Rẽ phải (D) tới dấu vàng giữa hai đèn.
+Nhấn E để nhảy qua khe suối. Đi về phía nam tới thang gỗ.
+Nhấn E một lần, rồi giữ S để xuống hoặc W để lên. Thả phím để dừng
+và đổi hướng bất cứ lúc nào. Có thể nhấn E lần nữa để hủy trước khi leo.
+Đi tiếp (S) qua lối trúc để tới bãi đấu.
+
+Trong bãi đấu, nhấn Tab để khóa đối thủ chính. Vòng ngọc đánh dấu
+mục tiêu. WASD di chuyển độc lập với hướng ngắm. Nhấn Tab lần nữa
+để bỏ khóa. Khóa tự ngắt nếu khuất tầm nhìn, quá xa hoặc bị hạ.
+
+Khám phá ba cao độ
+
+Từ chỗ xuất phát, đi sang trái một đoạn đến lối đất trước hiệu thuốc.
+Đi xuống (S) tới hàng lan can đỏ, rẽ phải (D) xuống bậc đá.
+Đến bến, đi lên (W) xuyên gầm cầu, theo dốc ven suối tới sân Thủy Đình.
+Rẽ trái (A), đi xuống (S) theo cầu thang cạnh trưởng làng để về làng.
+Có thể đi ngược vòng này hoặc qua mặt cầu như cũ để làm nhiệm vụ.
+Space vẫn dùng để né.
 
 W A S D hoặc phím mũi tên    Di chuyển
 E hoặc Enter                 Trò chuyện, sang lời thoại tiếp theo
+E                            Bám thang hoặc nhảy tại điểm đánh dấu
+W / S khi bám thang          Lên / xuống, thả để dừng
+Tab                          Khóa hoặc bỏ khóa mục tiêu
 J hoặc chuột trái            Đánh nhẹ
-K hoặc chuột phải            Đánh nặng, phản kích sau khi né đúng lúc
+K hoặc chuột phải            Trọng kiếm, phản kích sau khi né hoặc đỡ chuẩn
 Space                        Né theo hướng di chuyển
+Shift                        Khinh công theo hướng di chuyển
+C                            Đổi giữa kiếm và tay không
+F                            Đỡ đòn
+B                            Tàng Kinh Các
+V                            Tu luyện
+N                            Ngồi thiền hoặc đứng dậy
+E khi ngồi thiền             Hòa nhịp
+H                            Dùng Hồi Nguyên Đan
+R / T / Y                    Thi triển chiêu đã trang bị
+G                            Gọi Huyền Lân sau khi xem trận văn
 Q                            Vân Trảm, tiêu hao 40 linh lực
 1 / 2 / 3 / 4                Góc thấp / góc gốc / góc cao / HD-2D
 Lăn chuột lên / xuống        Nâng / hạ góc máy một nấc
 Esc                          Tạm dừng hoặc đóng lời thoại
 M                            Bật hoặc tắt âm thanh
+F6                           Bật/tắt độ sâu trường ảnh và sương cục bộ
 F11                          Chuyển cửa sổ và toàn màn hình
 
 Bạn có thể đổi góc nhìn khi đang di chuyển hoặc chiến đấu.
@@ -32,8 +154,11 @@ Khi vùng đỏ xuất hiện, đợi yêu lang sắp vồ rồi né. Tranh th�
 bằng K khi hiện thanh Phản kích. Kiếm tự hướng về yêu lang khi ở gần.
 
 Trong lúc tạm dừng, nhấn R để bật tắt rung, F để giảm chớp sáng hoặc X để thoát.
-Sau khi bị hạ, nhấn Enter để thử lại ở đầu cầu phía đông.
-Sau khi hoàn thành, nhấn Enter để chơi lại từ đầu hoặc Esc để thoát.
+Khi thua, Enter để thử lại ở đầu cầu hoặc vào lại thử thách Huyền Lân.
+Thử lại giữ điểm ngộ tính, công pháp đã luyện và các ô trang bị.
+Sau khi hoàn thành, Enter về màn hình đầu hoặc Esc để thoát.
 
-Trò chơi chạy ngoại tuyến. Bản demo không lưu tiến trình khi thoát.
+Thử lại sau thất bại giữ tu luyện và đan dược còn lại.
+Trò chơi chạy ngoại tuyến. Bản lưu nằm trong thư mục dữ liệu người chơi
+của Godot, tách khỏi thư mục giải nén.
 Phát triển bằng Godot 4.8. Xem Godot-LICENSES.txt trong thư mục game.

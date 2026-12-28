@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="72" viewBox="0 0 108 36">
+<defs>
+<linearGradient id="gold" x2="0" y2="1">
+<stop stop-color="#fff5cf"/><stop offset=".25" stop-color="#dba455"/><stop offset=".58" stop-color="#ffedac"/><stop offset="1" stop-color="#b57a37"/>
+</linearGradient>
+<linearGradient id="jade" x2=".35" y2="1">
+<stop stop-color="#137372"/><stop offset=".49" stop-color="#9cffe0"/><stop offset=".66" stop-color="#28b495"/><stop offset="1" stop-color="#104f51"/>
+</linearGradient>
+</defs>
+<g stroke="url(#gold)" stroke-width="2"><path fill="#e24442" d="M18 32C-13 10 11 -2 18 10C25 -2 49 10 18 32Z"/><path fill="#48adec" d="M54 3C56 10 65 15 65 22A11 11 0 1 1 43 22C43 15 50 10 54 3Z"/><path fill="#44d59a" d="M78 26Q73 8 104 4Q103 32 84 29L97 14Z"/></g><path d="M8 14Q10 9 13 11M48 20Q47 26 52 27M76 32L95 16" stroke="#fff9d1" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+</svg>

@@ -1,0 +1,11 @@
+{
+  "tool": "ImageGen",
+  "inputs": [
+    "art/p21.png",
+    "art/p0.png",
+    "art/p36.png"
+  ],
+  "prompt": "Production sprite sheet for the supplied original pixel-art hero Lâm Vân in an HD-2D xianxia game. EXACTLY four isolated full-body animation frames arranged in a perfectly even TWO BY TWO square grid on transparent canvas, no cell lines. Strictly preserve his identity, fine hand-pixel outlines, young adult proportions, ivory hanfu with narrow golden hem and dark teal inner robe, black hair topknot, streaming red ribbons to viewer left. Unarmed, no sword visible. All frames face perfectly straight toward viewer, centered on each quadrant, seated with feet on same baseline relative to each cell. Leave 12% completely transparent margins in every cell. Pixelated RPG sprite style at about 82 pixels tall per figure. Top left: kneeling on both knees about to sit, hands pressing thighs. Top right: seated cross-legged lotus meditation, eyes closed, both hands together cupped low in lap. Bottom left: exactly same seated cross legged position and scale, eyes closed inhaling, two hands rise together to heart making a vertical Taoist hand seal, sleeves begin to lift, red ribbons wave left. Bottom right: same seated lotus pose, eyes closed at peak of breath, elbows outward, hands open palms upward on knees, wide flowing sleeves and wind lifts long black hair and red ribbons slightly. Long painted folds in fabric, crisp dark outlines all around, clean silhouette for each cel. No text, scenery, backdrop, halos, magical effects, shadows, particles or pedestals.",
+  "output": "source/meditation80.png",
+  "pack": "source/meditation_pixels.gd"
+}

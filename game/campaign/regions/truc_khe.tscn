@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/campaign/regions/truc_khe.gd" id="1"]
+
+[node name="TrucKheThon" type="Node3D"]
+script = ExtResource("1")
+region_id = "truc_khe"
+title = "Trúc Khê thôn"
+spawns = {"from_court":Vector3(0,0,4.54),"start":Vector3(-6.35,0,0.48),"from_home":Vector3(-8,0,-0.4),"pier":Vector3(0,0,5.6),"gate":Vector3(10.55,0,0)}
+exits = {"to_court":{"at":Vector3(0,0,6.1),"target":"outer_court","spawn":"landing","text":"Tới Thanh Vân"},"home":{"at":Vector3(-8,0,-2.42),"target":"herbalist_home","spawn":"from_lane","text":"Vào nhà lão hái thuốc"},"forest":{"at":Vector3(12.28,0,0),"target":"outer_grove","spawn":"west","text":"Vào ngoại vi rừng"}}
+residents = {"herbalist":Vector3(-5.66,0,-1.04),"healer":Vector3(0.8,0,-1.65),"headman":Vector3(7.32,0,-1.54)}
+plants = {"mint":Vector3(-10.3,0,1.95),"bank":Vector3(-2.65,0,2.71),"peony":Vector3(3.72,0,2.33),"grove":Vector3(9.6,0,2.6)}
+signs = {"ferry":{"at":Vector3(0,0,6.1),"text":"Ngắm bến nước"}}
+walkable = Array[Rect2]([Rect2(-13.7,-2.91,27.4,6.95), Rect2(-1.56,3.8,3.12,3.18)])

@@ -1,0 +1,326 @@
+[gd_resource type="Resource" script_class="" format=3]
+[ext_resource type="Script" path="res://game/campaign/content/catalog.gd" id="1"]
+[resource]
+script = ExtResource("1")
+data = {
+  "shortage": "Vẫn chưa đủ %d nhánh. Thiếu hiệp cứ giữ lấy, khi nào đủ hãy mang tới.",
+  "names": {
+    "elder":"Trưởng lão Thanh Vân","steward":"Chấp sự ngoại môn",
+    "self":"Lâm Vân", "clerk":"Người ghi danh Thanh Vân",
+    "herbalist": "Lão hái thuốc",
+    "healer": "A Liên",
+    "headman": "Trưởng làng"
+  },
+  "nodes": {
+    "elder":[
+      {"when":["!exam_taken"],"text":"Đưa thẻ tre cho ta. Trước mắt con là đèn thử khí. Ta muốn xem ngọn lửa còn sáng khi con thở ra hay không.","choices":["exam"]},
+      {"when":["!lamp"],"text":"Đến vòng đồng bên phải ta, ngồi yên trọn một nhịp. Nếu lửa tắt, cứ thử lại.","choices":[]},
+      {"when":["!member"],"text":"Lửa nhỏ mà đều. Tư chất con bình thường. Có người chỉ tuyển kẻ dẫn khí thật nhanh, còn ta muốn xem ai đi được đường dài. Con có muốn ở lại?","choices":["join"]},
+      {"when":[],"text":"Chấp sự giữ sổ ở sân đông. Có người cần thuốc, có người cần kẻ giữ đèn. Con tự chọn xem hôm nay có thể giúp ai.","choices":["sect"]}
+    ],
+    "steward":[
+      {"when":["!member"],"text":"Chưa có tên trong sổ đệ tử. Hãy đến gặp trưởng lão trước điện ở phía tây ta.","choices":[]},
+      {"when":["patrolling"],"text":"Hai chiếc đèn đá ở lan can phía nam soi đường cho người về muộn. Châm sáng cả hai rồi báo lại cho ta.","choices":["finish_watch","sect"]},
+      {"when":["gathering"],"text":"Vườn phía đông có hoa vàng. Nộp hai nhánh linh thảo, để lại rễ cho mùa sau nhé.","choices":["finish_garden","sect"]},
+      {"when":["carrying"],"text":"Ta không muốn ngừng gửi thuốc xuống thôn. Đem gói thuốc tới A Liên ở Trúc Khê rồi về báo cho ta.","choices":["finish_parcel","sect"]},
+      {"when":["all_orders"],"text":"Việc trong sổ đã xong. Con có thể đổi cống hiến ở đây hoặc tiếp tục góp linh thảo cho dược phòng.","choices":["sect"]},
+      {"when":[],"text":"Có người muốn giữ hết dược liệu trên núi. Ta vẫn dành một phần cho dân dưới chân núi. Con nhận việc nào trước?","choices":["take_watch","take_garden","take_parcel","sect"]}
+    ],
+    "herbalist": [
+      {
+        "when": [
+          "!rescue"
+        ],
+        "text": "Tỉnh rồi à? Lúc ta tìm thấy con bên suối, tay con nắm chặt mảnh vỡ ấy. Uống chút nước đi. Khi đứng vững, qua cây đào hỏi thăm trưởng làng nhé.",
+        "choices": [
+          "rescue"
+        ]
+      },
+      {
+        "when": [
+          "routed",
+          "!visit"
+        ],
+        "text": "Con về rồi. Đặt giỏ xuống cạnh ta đi. Dạo này ngay cả quãng từ giường ra hiên, ta cũng phải nghỉ giữa đường.",
+        "choices": [
+          "visit"
+        ]
+      },
+      {
+        "when": [
+          "visit",
+          "!remedy"
+        ],
+        "text": "A Liên ở ngay hiệu thuốc phía đông. Con cứ đi thong thả.",
+        "choices": []
+      },
+      {
+        "when": [
+          "remedy",
+          "!farewell"
+        ],
+        "text": "Thuốc ấm lắm. Con còn nhớ hôm ta nhặt con về không? Hôm ấy ta cũng chỉ mong con qua được một đêm. Giờ thì… để ta ngủ một lát.",
+        "choices": [
+          "farewell"
+        ]
+      },
+      {
+        "when": [
+          "farewell",
+          "!resolved"
+        ],
+        "text": "Ta muốn đi tiếp con đường này vì điều gì?",
+        "choices": [
+          "shelter",
+          "understand",
+          "live"
+        ]
+      },
+      {
+        "when": [],
+        "text": "Con cứ mang giỏ đi. Cây thuốc có hoa vàng, đừng nhổ cả rễ. Năm sau ta còn cần hái đấy.",
+        "choices": []
+      }
+    ],
+    "headman": [
+      {"when":["cultivating"],"text":"Tiếng sáo gọi đò lại vang mỗi chiều rồi. Hôm nào rảnh, ghé bến ngồi với ta một lát nhé.","choices":[]},
+      {
+        "when": [
+          "!rescue"
+        ],
+        "text": "Lão hái thuốc vẫn đang đợi ở phía tây hiệu thuốc. Hãy để ông ấy biết con đã tỉnh táo.",
+        "choices": []
+      },
+      {
+        "when": [
+          "!accepted"
+        ],
+        "text": "Mọi chiều, con bé nhà lão vẫn thổi sáo gọi đò. Đêm qua, Xích Diệm Lang chặn mất lối sang rừng. Thiếu hiệp có thể giúp bà con chăng?",
+        "choices": [
+          "accept",
+          "ask"
+        ]
+      },
+      {
+        "when": [
+          "cave_found",
+          "!report"
+        ],
+        "text": "Ta vừa nghe tiếng chim trở lại bên kia suối. Con sói đâu rồi?",
+        "choices": [
+          "report"
+        ]
+      },
+      {
+        "when": [
+          "report"
+        ],
+        "text": "Ta đã cho người dặn các nhà rồi. Đường sang rừng lại yên, nhưng chưa ai dám bén mảng tới cửa hang.",
+        "choices": []
+      },
+      {
+        "when": [
+          "defeated"
+        ],
+        "text": "Con sói đã chết, nhưng vì sao nó bỗng đổi tính? Thử xem dấu chân ở vách đá phía đông bãi trống.",
+        "choices": []
+      },
+      {
+        "when": [],
+        "text": "Cứ theo đường làng sang phía đông. Qua cầu trúc là bãi trống. Khi nó hạ đầu, tránh sang bên rồi hãy phản kích.",
+        "choices": []
+      }
+    ],
+    "healer": [
+      {"when":["carrying","!received"],"text":"Gói thuốc có dấu Thanh Vân? Ta ngỡ năm nay họ giữ hết trên núi rồi. Để ta xem.","choices":["hand_parcel","heal","shop"]},
+      {
+        "when": [
+          "visit",
+          "!remedy"
+        ],
+        "text": "Ta đã xem mạch cho lão. Thuốc này giúp ông dễ thở hơn. Ta không biết ông còn bao nhiêu thời gian. Đừng để ông đợi.",
+        "choices": [
+          "remedy",
+          "shop"
+        ]
+      },
+      {
+        "when": [
+          "delivered"
+        ],
+        "text": "Cha đã khỏe rồi. Ông dặn nếu gặp ân nhân thì chở qua sông, dù có là nửa đêm.",
+        "choices": [
+          "heal",
+          "shop"
+        ]
+      },
+      {
+        "when": [
+          "promise"
+        ],
+        "text": "Ông lão kể thiếu hiệp đã hỏi thăm cha ta. Ta còn thiếu ba nhánh linh thảo cho người chèo đò.",
+        "choices": [
+          "heal",
+          "herbs",
+          "give",
+          "shop"
+        ]
+      },
+      {
+        "when": [],
+        "text": "Cha ta chèo đò cả đêm, áo vẫn còn ướt sương. Ta chỉ thiếu ba nhánh linh thảo là đủ sắc thuốc cho ông.",
+        "choices": [
+          "heal",
+          "herbs",
+          "give",
+          "shop"
+        ]
+      }
+    ]
+  },
+  "actions": {
+    "exam":{"label":"Xin thử đèn dẫn khí.","when":["exam_started","!exam_taken"],"once":true,"response":"Đứng trong vòng đồng ở bên phải ta. Nhấn N rồi giữ yên một nhịp thở. Khi đèn sáng, trở lại đây."},
+    "join":{"label":"Đệ tử xin gia nhập ngoại môn.","when":["lamp","!member"],"flag":"member","once":true,"reward":{"merit":6},"response":"Từ nay con là đệ tử ngoại môn. Ta ghi cho con sáu điểm cống hiến. Qua sân đông, tìm chấp sự bên bảng việc."},
+    "sect":{"label":"Đổi cống hiến hoặc góp linh thảo.","when":["member"],"command":"sect"},
+    "take_watch":{"label":"Nhận việc giữ đèn  ·  4 cống hiến","when":["free_order"],"once":true,"response":"Đèn ở hai đầu lan can phía nam. Châm cả hai rồi trở lại đây."},
+    "take_garden":{"label":"Nhận việc hái thuốc  ·  5 cống hiến","when":["free_order"],"once":true,"response":"Ta cần hai nhánh linh thảo. Nếu trong túi đã có đủ, có thể nộp ngay."},
+    "take_parcel":{"label":"Đưa thuốc về Trúc Khê  ·  8 cống hiến","when":["free_order"],"once":true,"response":"Cất gói thuốc này đi. Xuống đò ở cổng tây, gặp A Liên tại hiệu thuốc rồi trở lại đây."},
+    "hand_parcel":{"label":"Đây là thuốc ngoại môn gửi xuống thôn.","when":["carrying"],"once":true,"response":"Vừa kịp cho mẻ thuốc tối nay. Nhờ huynh nói với chấp sự, đợt tới ta sẽ gửi hạt giống lên."},
+    "finish_watch":{"label":"Báo đã châm sáng hai đèn.","once":true,"when":["patrolling","west_lit","east_lit"],"reward":{"merit":4,"silver":10},"response":"Từ bến đã thấy ánh đèn rồi. Con nhận 4 cống hiến và 10 bạc."},
+    "finish_garden":{"label":"Nộp hai nhánh linh thảo.","once":true,"when":["gathering"],"herbs":2,"reward":{"merit":5,"pill":1},"response":"Dược phòng gửi lại con một Hồi Nguyên Đan. Ta đã ghi thêm 5 cống hiến."},
+    "finish_parcel":{"label":"A Liên đã nhận thuốc và hẹn gửi hạt giống.","once":true,"when":["carrying","received"],"reward":{"merit":8,"qi_pill":1},"response":"Vậy để ta dành một luống đất cho cô ấy. Công con chuyến này là 8 cống hiến và một Tụ Khí Đan."},
+    "basket_home": {
+      "label":"Con tìm thấy chiếc gùi bên thác. Lão xem, quai đã chắc chưa?",
+      "when":["basket_ready"], "once":true,
+      "reward":{"silver":8,"pill":1},
+      "response":"Đúng chiếc gùi ta đánh rơi rồi. Con thắt nút khéo đấy. Để nó bên hiên nhé, mai ta còn dùng. Cầm lấy tám bạc và một viên Hồi Nguyên Đan."
+    },
+    "soup": {
+      "label":"Con hái được ba cụm nấm vàng. Tối nay nấu canh nhé?",
+      "when":["caps_ready"], "once":true,
+      "reward":{"silver":12,"pill":1},
+      "response":"Con còn nhớ ta thích món này à? Để ta nhóm bếp. Cất lấy ít tiền đi đường với viên đan này, phòng khi trời trở gió."
+    },
+    "remedies": {
+      "label":"Tờ đơn bên chòi là của cô? Ta đã hái đủ hai nhánh.",
+      "when":["dew_ready"], "once":true, "herbs":2,
+      "reward":{"silver":10,"qi_pill":1},
+      "response":"Lúc trú mưa ta để quên nó ở chòi. May mà nét mực chưa nhòe hết. Đa tạ, chỗ thuốc này đủ cho mẻ đan tối nay rồi."
+    },
+    "rescue": {
+      "label": "Đa tạ lão trượng đã cứu mạng.",
+      "flag": "rescue",
+      "once": true,
+      "response": "Nhớ nhé, qua cổng hãy nhìn dưới chân. Nước trong không có nghĩa là nước nông."
+    },
+    "accept": {
+      "label": "Ta sẽ trừ yêu. Xin chỉ đường.",
+      "when": [
+        "rescue",
+        "!accepted"
+      ],
+      "quest": 1,
+      "once": true,
+      "reward": {
+        "points": 2
+      },
+      "response": "Cứ đi tiếp về phía đông tới cổng thôn.   ·   +2 ngộ tính"
+    },
+    "ask": {
+      "label": "Còn ai mắc kẹt bên ấy?",
+      "flag": "promise",
+      "once": true,
+      "response": "Cha A Liên vừa đưa chuyến đò cuối về. Ông ấy dầm mưa cả đêm. Có dịp, nhờ thiếu hiệp ghé hiệu thuốc hỏi thăm."
+    },
+    "report": {
+      "label": "Đã trừ được sói. Có một lối vào hang ở vách đá phía đông.",
+      "flag": "report",
+      "when": [
+        "defeated",
+        "cave_found"
+      ],
+      "once": true,
+      "reward": {
+        "silver": 36,
+        "qi_pill": 1
+      },
+      "response": "Lạ thật. Ta hái măng ở vách ấy đã mấy chục năm, chưa từng thấy cửa hang nào. Ta sẽ dặn dân thôn tránh xa. Cầm lấy ít bạc và viên Tụ Khí Đan này."
+    },
+    "heal": {
+      "label": "Xin một chén thuốc hồi sức.",
+      "command": "heal"
+    },
+    "herbs": {
+      "label": "Để ta lo phần linh thảo.",
+      "flag": "healer",
+      "once": true,
+      "response": "Cỏ có hoa vàng mọc gần bến. Ta đợi ở đây."
+    },
+    "give": {
+      "label": "Giao ba nhánh linh thảo.",
+      "when": [
+        "healer",
+        "!delivered"
+      ],
+      "flag": "delivered",
+      "once": true,
+      "herbs": 3,
+      "reward": {
+        "silver": 20,
+        "pill": 2,
+        "merit": 4
+      },
+      "response": "Vừa kịp lúc nhóm lửa. Ta để phần thiếu hiệp hai viên Hồi Nguyên Đan, 20 bạc và ghi công cho môn phái."
+    },
+    "shop": {
+      "label": "Xem hàng ở hiệu thuốc.",
+      "command": "shop"
+    },
+    "visit": {
+      "label": "Để con đi tìm A Liên.",
+      "flag": "visit",
+      "once": true
+    },
+    "remedy": {
+      "label": "Nhận thuốc, trở về bên lão.",
+      "flag": "remedy",
+      "once": true
+    },
+    "farewell": {
+      "label": "Ngồi lại bên lão.",
+      "flag": "farewell",
+      "once": true,
+      "command": "reflect"
+    },
+    "shelter": {
+      "label": "Để che chở những người còn ở lại.",
+      "motive": 0
+    },
+    "understand": {
+      "label": "Để hiểu điều gì nằm bên kia sinh tử.",
+      "motive": 1
+    },
+    "live": {
+      "label": "Để sống trọn đời mình.",
+      "motive": 2
+    }
+  },
+  "signs": {
+    "trial_lamp":"Đèn thử khí  ·  Gặp trưởng lão để nhận khảo hạch.",
+    "west_light":"Đèn tây đã sáng.",
+    "east_light":"Đèn đông đã sáng.",
+    "roster":"Sổ việc ngoại môn  ·  Nói chuyện với chấp sự để nhận việc.",
+    "forest": "Ngoại vi  ·  Theo đường mòn phía đông để vào nội vi.",
+    "den": "Có tiếng gầm trên đồi. Đường tới nội vi nằm bên phải.",
+    "recipe": "Đơn thuốc của A Liên  ·  L xem nhật ký",
+    "ferry": "Bến Trúc Khê   ·   Linh địa ven sông",
+    "window": "Ngoài khung cửa, cánh đào bay xuống dòng suối.",
+    "tracks": "Dấu vuốt hằn sâu. Con sói đã đi qua cầu trúc.",
+    "shelter": "Gùi còn vương lá thuốc. Người hái thuốc đã bỏ chạy.",
+    "claw": "Tab khóa mục tiêu  ·  Space né cú vồ  ·  K phản kích",
+    "cave": "Hãy về báo tin cho trưởng làng trước khi vào hang.",
+    "spring":"Linh tuyền  ·  Ngồi thổ nạp bên dòng nước sau khi mở ba ấn.",
+    "inscription":"Nét khắc đã mòn. Vẫn còn thấy ba hình trăng, sóng và trúc.",
+    "verse":"Trăng soi mặt nước, nước nuôi rừng trúc."
+  }
+}

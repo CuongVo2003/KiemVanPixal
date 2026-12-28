@@ -36,7 +36,7 @@ func camera_checks():
 	check(g.actors[0][0].material_override.get_shader_parameter("sprite")==g.textures[0],"Silk shader uses active sprite")
 	key(KEY_2)
 	g.show_scene(.6)
-	var old=Vector3(home.x,5.18,13.2+home.y*.83)
+	var old=Vector3(home.x,5.18,13.2+home.z*.83)
 	check(c.position.distance_to(old)<.001 and is_equal_approx(c.rotation_degrees.x,-17.7),"Original framing")
 	key(KEY_1)
 	g.show_scene(.2)
@@ -68,7 +68,7 @@ func camera_checks():
 			g.focus=home
 			key(KEY_1+view)
 			for n in hz:
-				g.hero=home+Vector2.RIGHT*4.32*(n+1)/hz
+				g.hero=home+Vector3.RIGHT*4.32*(n+1)/hz
 				g.show_scene(1./hz)
 			lag.append(g.hero.x-c.position.x)
 		check(absf(lag[0]-lag[1])<.065,"Follow lag at 30 and 144 Hz, view %d"%(view+1))
@@ -84,7 +84,7 @@ func tick(n):
 
 func sword_checks():
 	g.retry()
-	g.hero=Vector2(9.5,-.3)
+	g.hero=Vector3(9.5,0,-.3)
 	g.ai="recover"
 	g.timer=3.
 	key(KEY_J)
@@ -98,7 +98,7 @@ func sword_checks():
 	tick(55)
 	check(g.combo==0,"Combo expires")
 	g.retry()
-	g.hero=Vector2(9.3,-.3)
+	g.hero=Vector3(9.3,0,-.3)
 	key(KEY_SPACE)
 	g.hurt()
 	tick(20)
@@ -107,7 +107,7 @@ func sword_checks():
 	tick(9)
 	check(g.move=="counter" and g.counter_window==0. and g.wolf_hp==281,"Perfect dodge grants one free counter")
 	g.retry()
-	g.hero=Vector2(5.8,0.)
+	g.hero=Vector3(5.8,0,0.)
 	key(KEY_Q)
 	tick(12)
 	check(g.wolf_hp==360,"Wave still travelling")
@@ -116,23 +116,23 @@ func sword_checks():
 	tick(25)
 	check(g.wolf_hp==270,"Wave deals damage once")
 	g.retry()
-	g.hero=Vector2(6.,-.3)
+	g.hero=Vector3(6.,0,-.3)
 	key(KEY_Q)
 	tick(12)
-	g.enemy.y=3.5
+	g.enemy.z=3.5
 	tick(20)
 	check(g.wolf_hp==360,"Wolf can leave the wave path")
 	g.retry()
-	g.hero=Vector2(6.,-.3)
+	g.hero=Vector3(6.,0,-.3)
 	key(KEY_J)
 	tick(16)
 	check(g.wolf_hp==360,"Melee misses out of reach")
 	g.retry()
-	g.hero=Vector2(-2.92,.44)
-	g.facing=Vector2.UP
+	g.hero=Vector3(-2.92,0,.44)
+	g.facing=Vector3.FORWARD
 	g.pose()
 	check(g.actors[0][0].texture==g.textures[17],"Back pose")
-	g.facing=Vector2.DOWN
+	g.facing=Vector3.BACK
 	g.pose()
 	check(g.actors[0][0].texture==g.textures[21],"Front pose")
 	g.quest=0
@@ -143,22 +143,27 @@ func _initialize():
 	g=load("res://game/village.tscn").instantiate()
 	root.add_child(g)
 	g.set_process(false)
+	g.set_physics_process(false)
+	await physics_frame
 	check(g.mode=="title","Title")
 	key(KEY_ENTER)
 	check(g.mode=="play","Start")
 	camera_checks()
 	sword_checks()
-	check(g.Village.walk(Vector2(0,2),Vector2(.4,0)).x==0,"Stream blocks movement")
-	var p=Vector2.ZERO
-	for i in 100: p=g.Village.walk(p,Vector2(.07,0))
-	check(p.x>6.9,"Cross bridge")
-	g.hero=Vector2(-2,-1)
+	g.hero=Vector3(-.6,0,2)
+	for i in 30: g.motor.advance(Vector3.RIGHT*.07,1./60.)
+	check(g.hero.x<0. and g.motor.is_on_floor(),"Stream blocks movement")
+	g.hero=Vector3.ZERO
+	# The arch is longer than its X projection. Use the actual run speed.
+	for i in 100: g.motor.advance(Vector3.RIGHT*g.Motor.SPEED/60.,1./60.)
+	check(g.hero.x>6.9 and g.motor.is_on_floor(),"Cross bridge")
+	g.hero=Vector3(-2,0,-1)
 	key(KEY_E)
 	key(KEY_E)
 	key(KEY_E)
 	check(g.quest==1 and g.mode=="play","Elder quest")
 	g.hp=42
-	g.hero=Vector2(-6,-1)
+	g.hero=Vector3(-6,0,-1)
 	key(KEY_E)
 	key(KEY_E)
 	check(g.hp==120 and g.quest==1,"Herbalist")
@@ -167,7 +172,7 @@ func _initialize():
 	tick(12)
 	check(g.mode=="pause" and g.qi==100,"Pause locks combat")
 	key(KEY_ESCAPE)
-	g.hero=Vector2(9.6,-.3)
+	g.hero=Vector3(9.6,0,-.3)
 	key(KEY_J)
 	tick(12)
 	check(g.wolf_hp==335 and g.stamina==90,"Light attack lands once")
@@ -176,12 +181,12 @@ func _initialize():
 	tick(27)
 	check(g.hp<120 and g.elapsed<.39 and g.wolf_hp==335,"Incoming leap delays heavy contact during hit stop")
 	g.retry()
-	g.hero=Vector2(9.6,-.3)
+	g.hero=Vector3(9.6,0,-.3)
 	key(KEY_K)
 	tick(27)
 	check(g.wolf_hp==301 and g.stamina==74,"Heavy attack connects during windup")
 	g.retry()
-	g.hero=Vector2(6,0)
+	g.hero=Vector3(6,0,0)
 	key(KEY_Q)
 	tick(21)
 	check(g.wolf_hp==270 and g.cooldown>3.3 and g.qi<63,"Skill cost and damage")
@@ -196,7 +201,7 @@ func _initialize():
 	g.hurt()
 	check(g.hp==120 and g.dodges==1,"Invulnerable dodge")
 	g.retry()
-	g.hero=Vector2(10,0)
+	g.hero=Vector3(10,0,0)
 	tick(5)
 	check(g.ai=="windup","Windup")
 	for i in 1200:
@@ -216,7 +221,7 @@ func _initialize():
 		g.step(1./60.)
 	check(g.quest==2 and g.hp>0,"Full encounter won")
 	tick(75)
-	g.hero=Vector2(-2,-1)
+	g.hero=Vector3(-2,0,-1)
 	key(KEY_E)
 	key(KEY_E)
 	check(g.mode=="victory","Report back and finish")

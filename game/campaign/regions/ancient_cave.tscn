@@ -1,0 +1,19 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://game/campaign/regions/ancient_cave.gd" id="1"]
+
+[node name="HangDongCo" type="Node3D"]
+script = ExtResource("1")
+region_id = "ancient_cave"
+title = "Hang động cổ"
+indoor = true
+spawns = {"mouth":Vector3(-10.2,0,0.3)}
+exits = {"leave_cave":{"at":Vector3(-12.15,0,0),"target":"thanh_truc","spawn":"from_cave","text":"Ra nội vi rừng"}}
+signs = {
+ "verse":{"at":Vector3(-9.2,0,-2.13),"text":"Đọc bia đá"},
+ "moon":{"at":Vector3(-5.35,0,-1.94),"text":"Chạm ấn Trăng"},
+ "water":{"at":Vector3(0,0,-5.47),"text":"Chạm ấn Nước"},
+ "bamboo":{"at":Vector3(8.6,0,-1.94),"text":"Chạm ấn Trúc"},
+ "spring":{"at":Vector3(0,0,-1.63),"text":"Xem linh tuyền"}
+}
+plants = {"lichen":Vector3(5.5,0,2.64),"star":Vector3(11.64,0,-1.3)}
+walkable = Array[Rect2]([Rect2(-13,-4,26,8),Rect2(-3.5,-7,7,3.2)])

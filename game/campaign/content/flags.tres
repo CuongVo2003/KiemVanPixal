@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="" format=3]
+[ext_resource type="Script" path="res://game/campaign/content/catalog.gd" id="1"]
+[resource]
+script = ExtResource("1")
+data = {
+  "report": false,
+  "healer": false,
+  "delivered": false,
+  "member": false,
+  "relic": false,
+  "lamp": false,
+  "ending": false,
+  "promise": false,
+  "rescue": false,
+  "trace": false,
+  "visit": false,
+  "remedy": false,
+  "farewell": false
+}

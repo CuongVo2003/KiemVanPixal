@@ -1,0 +1,12 @@
+{
+  "tool": "ImageGen",
+  "inputs": [
+    "art/p0.png",
+    "art/p17.png",
+    "art/p4.png"
+  ],
+  "prompt": "Production sprite sheet, ONLY six full body sprites of the same young adult swordsman from the provided game reference. Clean transparent background, landscape 3:2 canvas, EXACTLY 3 equal columns and 2 equal rows, equal square cells, generous transparent margins inside every cell. Tight precise hand pixel art (100 logical pixels character height), richly shaded, tiny facial features, same proportions and costume in every frame as references. Black ponytail flying left, red ribbon and gold pin, ivory split long coat with blue-green lining and thin gold embroidery over charcoal blue trousers, black boots, brown belt. Absolutely NO text, no numbers, no lines, no scenery, no ladder, no FX, no ground shadows. \nTOP ROW: three sequential ladder climbing poses, BACK VIEW seen directly from behind, sword sheathed on belt, each hand gripping an invisible horizontal rung. First cell LEFT arm reaching far overhead, RIGHT knee lifted outward onto rung, right hand chest level. Center cell both elbows bent, arms at head level, pulling body up, one foot pushing. Last cell RIGHT arm extended high overhead and LEFT knee high outward, left hand at chest height.\nBOTTOM ROW: three side view jumping action frames facing RIGHT in profile, blade trailing low left at waist, silk flowing to left. First cell crouched gathering to jump, knees bent. Center cell graceful airborne martial leap across gap, one knee tucked high, rear leg stretched out behind and arms spread. Third cell deep bent knee landing, torso leaning forwards, hand reaching down. All six figures completely contained, isolated, same head size and adult anatomy throughout.",
+  "transparent_background": true,
+  "output": "source/traversal.png",
+  "pack": "source/traversal_pixels.gd"
+}

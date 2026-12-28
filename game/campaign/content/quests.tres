@@ -1,0 +1,216 @@
+[gd_resource type="Resource" script_class="" format=3]
+[ext_resource type="Script" path="res://game/campaign/content/catalog.gd" id="1"]
+[resource]
+script = ExtResource("1")
+data = {
+  "vol1.mortal": {
+    "title": "Sơn dã phàm nhân",
+    "stages": [
+      {"when":["relic","!full"],"subject":"spring","goal":"Thổ nạp  ·  N","detail":"Nhấn N trên nền phẳng khi an toàn. Ngồi ở linh tuyền giữa hang để tích tu vi nhanh hơn. Khi đủ tu vi, nhấn V mở sổ."},
+      {"when":["relic","!meridians"],"goal":"Khai Khí Hải  ·  V","detail":"Nhấn V, sang Kinh mạch bằng D. Chọn Khí Hải và nhấn Enter để khai huyệt. Quay lại Cảnh giới bằng A."},
+      {"when":["relic"],"goal":"Đột phá  ·  V","detail":"Nhấn V mở trang Cảnh giới, rồi Enter để dẫn khí nhập thể. Giữ yên cho đến hết nhịp thở."},
+      {"when":["underground","!verse"],"subject":"verse","goal":"Đọc bia bên lối vào","detail":"Bên trái hang có tấm bia đặt giữa hai ngọn đèn. Đến gần, nhấn E để đọc."},
+      {"when":["underground"],"subject":"spring","goal":"Giải ba ấn ngọc","detail":"Trăng soi mặt nước, nước nuôi rừng trúc. Đọc lại bia nếu quên thứ tự. Nhấn E để chạm ấn."},
+      {"when":["reported","in_forest"],"subject":"enter_cave","goal":"Vào Hang động cổ","detail":"Qua cầu, tìm khe đá sau dây leo ở góc đông bắc bãi đất. Nhấn E để vào hang."},
+      {"when":["reported","outer"],"subject":"inner","goal":"Trở lại nội vi","detail":"Qua cặp trụ đá phía đông để về nội vi, sau đó qua cầu trúc đến khe đá."},
+      {"when":["reported","indoors"],"subject":"lane","goal":"Ra đường làng","detail":"Ra cửa phía nam rồi đi về phía đông, qua hai khu rừng đến khe đá."},
+      {
+        "when":["outer","cave_found","!reported"],
+        "subject":"village","goal":"Về thôn báo tin",
+        "detail":"Qua chòi trúc sang trái, nhấn E ở đèn đỏ để trở lại làng. Tìm trưởng làng ngay bên trong cổng."
+      },
+      {
+        "when":["outer","!accepted"],
+        "subject":"village","goal":"Về thôn nhận việc",
+        "detail":"Theo đường mòn về phía tây đến đèn đỏ. Gặp lão hái thuốc rồi nói chuyện với trưởng làng để nhận việc trừ yêu."
+      },
+      {
+        "when":["outer","!reported"],
+        "subject":"inner","goal":"Tìm lối vào nội vi",
+        "detail":"Theo đường đất sang phải, qua chòi trúc đến hai cột đá. Nhấn E để vào nội vi. Có thể khám phá hai bên đường, không cần đánh sói xám."
+      },
+      {
+        "when": ["in_forest", "!rescue"],
+        "subject": "outer_exit",
+        "goal": "Về gặp lão hái thuốc",
+        "detail": "Bạn có thể khám phá rừng và hái thuốc trước. Để theo dấu sói, đi sang trái ra ngoại vi rồi theo đường mòn phía tây về thôn. Nói chuyện với lão bên hiên nhà phía tây và chọn lời cảm tạ."
+      },
+      {
+        "when": ["in_forest", "!accepted"],
+        "subject": "outer_exit",
+        "goal": "Về gặp trưởng làng",
+        "detail": "Từ bờ tây về ngoại vi, tiếp tục sang trái tới đèn đỏ để về thôn. Gặp trưởng làng ngay bên trái cổng, nhận việc trừ yêu rồi quay lại rừng."
+      },
+      {
+        "when": [
+          "!rescue"
+        ],
+        "subject": "herbalist",
+        "goal": "Gặp lão hái thuốc",
+        "detail": "Tới hiên nhà phía tây thôn, cạnh cây đào. Nhấn E để nói chuyện, chọn lời cảm tạ rồi nhấn E xác nhận."
+      },
+      {
+        "when": [
+          "!accepted"
+        ],
+        "subject": "headman",
+        "goal": "Gặp trưởng làng",
+        "detail": "Theo đường chính về phía đông. Trưởng làng đang đứng cạnh lữ quán, qua hiệu thuốc."
+      },
+      {
+        "when": [
+          "reported"
+        ],
+        "subject": "forest",
+        "goal": "Trở lại khe đá",
+        "detail": "Từ cổng đông, qua ngoại vi rồi vào nội vi. Băng qua cầu trúc, trở lại khe đá phía đông bắc bãi đất."
+      },
+      {
+        "when": [
+          "cave_found",
+          "in_forest"
+        ],
+        "subject": "outer_exit",
+        "goal": "Về Trúc Khê báo tin",
+        "detail": "Qua cầu trúc về phía tây. Ra ngoại vi, rời rừng ở cột đèn đỏ rồi gặp trưởng làng."
+      },
+      {
+        "when": [
+          "cave_found"
+        ],
+        "subject": "headman",
+        "goal": "Về gặp trưởng làng",
+        "detail": "Kể lại chuyện con sói và khe đá. Thưởng 36 bạc và 1 Tụ Khí Đan."
+      },
+      {
+        "when": [
+          "!in_forest"
+        ],
+        "subject": "forest",
+        "goal": "Vào Rừng Thanh Trúc",
+        "detail": "Đến cổng phía đông thôn và nhấn E. Đi qua ngoại vi rồi theo dấu chân sói tới cầu trúc ở nội vi."
+      },
+      {
+        "when": [
+          "!defeated"
+        ],
+        "subject": "claw",
+        "goal": "Trừ Xích Diệm Lang",
+        "detail": "Qua cầu trúc tới bãi đất phía đông. Tab khóa mục tiêu, Space né khi sói vồ, K phản kích. Nếu cần rút lui hãy lùi về cầu."
+      },
+      {
+        "when": [],
+        "subject": "cave",
+        "goal": "Xem khe đá phía đông",
+        "detail": "Tìm khe đá sau dây leo ở phía đông bắc bãi trống. Đến gần và nhấn E để kiểm tra."
+      }
+    ],
+    "complete": "cultivating",
+    "actions": [
+      "rescue",
+      "accept",
+      "report"
+    ],
+    "sites": {
+      "ferry":{"when":["!exam_started"]},
+      "to_court":{"when":["exam_started"]},
+      "west_light":{"when":["patrolling","!west_lit"]},
+      "east_light":{"when":["patrolling","!east_lit"]},
+      "strap":{"when":["basket_found"]},
+      "cord":{"when":["basket_found"]},
+      "enter_cave":{"when":["reported"]},
+      "cave": {
+        "when": [
+          "defeated","!reported"
+        ],
+        "cue": "cave"
+      },
+      "claw": {
+        "when": [
+          "accepted",
+          "!defeated"
+        ]
+      }
+    }
+  },
+  "vol1.exam": {
+    "title": "Thanh Vân Tiên Tông",
+    "unlock": "exam_started",
+    "goal": "Gặp trưởng lão",
+    "detail": "Từ sân tiếp dẫn, đi về phía đông đến trước điện. Gặp trưởng lão để thử đèn.",
+    "complete": "member",
+    "actions": [
+      "exam",
+      "join"
+    ]
+  },
+  "vol1.forest": {
+    "title": "Trúc Lâm dị biến",
+    "unlock": "bamboo_chapter_open",
+    "goal": "Điều tra trận văn",
+    "complete": "routed",
+    "actions": [
+      "trace"
+    ],
+    "branches": [
+      "report_sect",
+      "investigate",
+      "cooperate",
+      "protect_village"
+    ]
+  },
+  "vol1.farewell": {
+    "title": "Phàm tâm vấn đạo",
+    "unlock": "routed",
+    "goal": "Về thăm lão hái thuốc",
+    "complete": "resolved",
+    "actions": [
+      "visit",
+      "remedy",
+      "farewell"
+    ],
+    "branches": [
+      "shelter",
+      "understand",
+      "live"
+    ]
+  },
+  "vol1.foundation": {
+    "title": "Đại đạo sơ khai",
+    "unlock": "resolved",
+    "goal": "Chuẩn bị Trúc Cơ",
+    "complete": "ending"
+  },
+  "side.medicine": {
+    "title": "Bát thuốc cuối ngày",
+    "unlock": "healer",
+    "complete": "delivered",
+    "subject": "healer",
+    "goal": "Đưa A Liên 3 linh thảo",
+    "detail": "A Liên cần ba nhánh linh thảo. Đi qua cây có hoa vàng ven bến để hái.",
+    "actions": [
+      "herbs",
+      "give"
+    ]
+  },
+  "side.jade": {
+    "title": "Cơ duyên dẫn khí",
+    "unlock": "report",
+    "goal": "Tìm ấn ngọc",
+    "complete": "relic",
+    "detail": "Đánh bại Xích Diệm Lang, xem khe đá ở nội vi rồi báo tin cho trưởng làng. Quay lại khe đá để vào hang.",
+    "seals":["moon","water","bamboo"],
+    "verse":"Trăng soi mặt nước, nước nuôi rừng trúc.",
+    "hint":"Ấn Trăng ở phía tây, ấn Nước bên linh tuyền phía bắc và ấn Trúc ở phía đông.",
+    "wrong":"Ấn đã tắt. Đọc lại bia và bắt đầu từ Trăng.",
+    "reward":"Ngọc Vọng Nguyệt  ·  6 cống hiến",
+    "merit":6, "item":4, "cue":"awakening"
+  },
+  "side.contribute": {
+    "title": "Nhiệm vụ ngoại môn",
+    "unlock": "member",
+    "goal": "Góp linh thảo",
+    "repeat": true,
+    "detail": "Mở sau khi gia nhập Thanh Vân Tiên Tông."
+  }
+}

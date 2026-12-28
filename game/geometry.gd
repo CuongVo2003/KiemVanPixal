@@ -1,6 +1,6 @@
 extends Node3D
 # Batch opaque primitives into a single static surface per district.
-enum Finish { WOOD, ROOF, PLASTER, ROCK, DOOR, SCREEN, ORNAMENT, BRICK, BRONZE, LAMP, BAMBOO, PETAL, PLANK }
+enum Finish { WOOD, ROOF, PLASTER, ROCK, DOOR, SCREEN, ORNAMENT, BRICK, BRONZE, LAMP, BAMBOO, PETAL, PLANK, PAVING, TREAD }
 var finish=Finish.WOOD
 var uv := PackedVector2Array()
 var ids := PackedVector2Array()
@@ -118,7 +118,7 @@ func flush(label:String,material:Material=null,cast:=true):
 		if not built_material:
 			built_material=ShaderMaterial.new()
 			built_material.shader=preload("res://game/surfaces.gdshader")
-			for key in ["timber","tile","lime","slate","door","lattice","cloud","masonry"]:
+			for key in ["timber","tile","lime","slate","door","lattice","cloud","masonry","paving"]:
 				built_material.set_shader_parameter(key,load("res://art/tiles/%s.png"%key))
 		material=built_material
 	item.material_override=material

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" format=3]
+[ext_resource type="Script" path="res://game/campaign/content/catalog.gd" id="1"]
+[resource]
+script = ExtResource("1")
+data = {
+ "jobs":{"watch":"Hai đèn dẫn lối","garden":"Dược viên đầu mùa","parcel":"Gói thuốc xuống núi"},
+ "stages":[
+  {"when":["carrying","!received","at_court"],"subject":"to_village","goal":"Xuống núi đưa thuốc","detail":"Đi về phía tây đến cổng tiếp dẫn. Nhấn E trở về Trúc Khê rồi tìm A Liên."},
+  {"when":["carrying","!received","in_village"],"subject":"healer","goal":"Đưa thuốc cho A Liên","detail":"Đi từ bến lên phía bắc, gặp A Liên trước hiệu thuốc và chọn giao gói thuốc."},
+  {"when":["in_village"],"subject":"to_court","goal":"Đến bến lên núi","detail":"Ra cuối bến phía nam Trúc Khê. Nhấn E để đi tới ngoại môn Thanh Vân Tiên Tông."},
+  {"when":["indoors"],"subject":"lane","goal":"Ra đường làng","detail":"Ra khỏi nhà lão rồi về bến Trúc Khê ở phía nam thôn."},
+  {"when":["underground"],"subject":"leave_cave","goal":"Rời hang về thôn","detail":"Ra cửa tây rồi theo đường qua hai khu rừng về Trúc Khê."},
+  {"when":["in_forest"],"subject":"outer_exit","goal":"Trở ra ngoại vi","detail":"Qua cầu theo lối tây để trở về Trúc Khê."},
+  {"when":["outer"],"subject":"village","goal":"Về bến Trúc Khê","detail":"Đi sang trái đến cổng về thôn rồi xuống bến ở phía nam."},
+  {"when":["!exam_taken"],"subject":"elder","goal":"Gặp trưởng lão","detail":"Từ cổng tây, đi sang phải đến trước chính điện. Đưa thẻ tre cho trưởng lão để nhận khảo hạch."},
+  {"when":["!lamp"],"subject":"trial_lamp","goal":"Thử đèn  ·  N","detail":"Đứng trong vòng đồng bên phải trưởng lão và nhấn N. Ngồi yên hết một nhịp thở. Không cần dùng đan."},
+  {"when":["!member"],"subject":"elder","goal":"Nhận thẻ ngoại môn","detail":"Đèn đã sáng. Nói chuyện với trưởng lão và chọn gia nhập ngoại môn."},
+  {"when":["patrolling","!west_lit"],"subject":"west_light","goal":"Châm đèn tây","detail":"Nhấn E tại hai đèn đá dọc lan can phía nam, một ở gần cổng tây và một ở sân đông. Có thể làm theo bất kỳ thứ tự nào."},
+  {"when":["patrolling","!east_lit"],"subject":"east_light","goal":"Châm đèn đông","detail":"Đến đèn đá phía nam chấp sự, nhấn E rồi quay lại báo công."},
+  {"when":["gathering","!enough_herbs"],"subject":"garden","goal":"Hái 2 linh thảo","detail":"Tới vườn ở mép đông. Đi gần hai khóm hoa vàng để hái, rồi nộp cho chấp sự. Thuốc có sẵn trong túi cũng được tính."},
+  {"when":["all_orders"],"subject":"steward","goal":"Đã xong ba việc","detail":"Cả ba việc đã xong. Gặp chấp sự hoặc trưởng lão để góp 2 linh thảo lấy 3 cống hiến, hoặc đổi 12 cống hiến lấy Bùa Bình An."},
+  {"when":["free_order"],"subject":"steward","goal":"Gặp chấp sự nhận việc","detail":"Nói chuyện với chấp sự cạnh bảng gỗ phía đông. Chọn một việc. Sau khi báo công, có thể nhận việc khác."},
+  {"when":[],"subject":"steward","goal":"Về báo chấp sự","detail":"Gặp chấp sự bên bảng việc ở sân đông và chọn nộp nhiệm vụ để lĩnh thưởng."}
+ ]
+}

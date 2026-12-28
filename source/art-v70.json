@@ -1,0 +1,12 @@
+{
+  "tool": "ImageGen",
+  "inputs": [
+    "art/p0.png",
+    "art/p4.png",
+    "art/p8.png",
+    "art/p3.png"
+  ],
+  "prompt": "A production transparent RGBA sprite sheet in the style of the provided pixel art. Landscape 4:3 canvas with EXACTLY FOUR evenly spaced columns and THREE rows (12 sprites in equal square cells). Each full body isolated in its own quarter width and third height. Keep a generous empty transparent margin between all figures and on sheet edges. Side view facing RIGHT, action RPG, precision high detail hand pixel art, black pixel outlines. No lettering, no lines or grid, no scenery, no ground, no shadow. Top two rows are 8 poses of the same adult young elegant swordsman Lam Van as references: same ivory robe with blue-grey lining, narrow gold trim, black trousers and boots, long black ponytail red ribbons trailing left, adult realistic proportions and small head. \nROW ONE four unarmed kung fu stances, EMPTY HANDS no weapon: 1. defensive martial boxing fists ready; 2. explosive horizontal straight punching fist; 3. fully extended martial high side kick; 4. open-palm force push arm straight with fingers upwards.\nROW TWO same swordsman different actions: 1. blocking with straight thin silver sword diagonally across his chest; 2. empty hands casting a taoist spell with two raised fingers and closed eyes; 3. hands raised over his head, invoking a divine power, robes billowing; 4. recoiling from a hit, leaning back grimace, hair flying. No magic effects.\nROW THREE four poses of an ORIGINAL completely different large mythical guardian beast, SAME QUADRUPED ALL FOUR. Huyen Lan, a magnificent black and dark jade feline qilin with luminous mint mane, golden branching antlers, gold scale ornaments and long flowing turquoise tail like a cresting wave. Same finely shaded pixel style as last wolf reference. Each faces RIGHT in strict side view. 1. Regal standing idle. 2. gallop. 3. crouched, lowered head charging. 4. rearing, roaring with front paws lifted. All four beast sprites separate, similar scale and completely in frame. Never overlap cells. No other characters.",
+  "output": "source/combat70.png",
+  "pack": "source/combat_pixels.gd"
+}

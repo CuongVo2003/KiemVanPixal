@@ -7,6 +7,17 @@ const JADE=Color("36827a")
 const RED=Color("98372b")
 const STONE=Color("969688")
 const U=Vector3.UP
+const Motor=preload("res://game/character_motor.gd")
+const BRIDGE_START := 0.2
+const PLANK_LENGTH := 0.2
+const PLANKS := 28
+const RAIL_Z := 1.22
+const BRIDGE_END := BRIDGE_START + PLANK_LENGTH * PLANKS
+var obstacles := StaticBody3D.new()
+var mirror_pool=preload("res://game/mirror_pool.gd").new()
+var ridge=preload("res://game/ridge.gd").new()
+var route = preload("res://game/river_walk.gd").new()
+var bridge_material: ShaderMaterial
 
 static func stream(z):
 	return 3.0+.58*sin(z*.63)
@@ -14,15 +25,53 @@ static func stream(z):
 static func deck(x):
 	return maxf(0,.49-.065*(x-3)*(x-3))
 
-static func walk(p:Vector2,delta:Vector2)->Vector2:
-	var at=p
-	for move in [Vector2(delta.x,0),Vector2(0,delta.y)]:
-		var b=(at+move).clamp(Vector2(-12.4,-3.22),Vector2(15.45,3.9))
-		if absf(b.x-3.) < 2.78 and absf(b.y)>.92: continue
-		if absf(b.x-stream(b.y))<2.16 and absf(b.y)>.92: continue
-		if b.x<.24 and b.y< -2.32 and b.x> -7.8: continue
-		at=b
-	return at
+func floor_surface(label: String, shape: Shape3D) -> void:
+	var ground := StaticBody3D.new()
+	ground.name = label
+	ground.collision_layer = Motor.FLOOR_LAYER
+	ground.collision_mask = 0
+	var collider := CollisionShape3D.new()
+	collider.shape = shape
+	ground.add_child(collider)
+	add_child(ground)
+
+func barrier(center: Vector3, size: Vector3) -> void:
+	var shape := BoxShape3D.new()
+	shape.size = size
+	var collider := CollisionShape3D.new()
+	collider.shape = shape
+	collider.position = center
+	obstacles.add_child(collider)
+
+func boundaries() -> void:
+	obstacles.name = "RoadEdges"
+	obstacles.collision_layer = Motor.SOLID_LAYER
+	obstacles.collision_mask = 0
+	add_child(obstacles)
+	# Outer edges of the playable district and the market frontage.
+	barrier(Vector3(-12.8,1,0), Vector3(.2,3,10))
+	barrier(Vector3(15.85,1,0), Vector3(.2,3,10))
+	barrier(Vector3(-8.,1,-3.62), Vector3(11.3,3,.2))
+	barrier(Vector3(-5.1,1,-3.2), Vector3(5.5,3,1.16))
+	barrier(Vector3(-9.55,1,4.3), Vector3(7,3,.2))
+	barrier(Vector3(6.31,1,-3.62), Vector3(1.22,3,.2))
+	barrier(Vector3(12.62,1,-3.62), Vector3(6.56,3,.2))
+	barrier(Vector3(10.8,1,4.3), Vector3(10.2,3,.2))
+	for side in [-1,1]:
+		barrier(Vector3(BRIDGE_END,.6,side*(RAIL_Z+1.75)), Vector3(.12,2.4,3.5))
+		var end_z=3.25 if side==1 else 2.55
+		barrier(Vector3(BRIDGE_START,.6,side*(RAIL_Z+end_z)*.5),Vector3(.12,2.4,end_z-RAIL_Z))
+		barrier(Vector3((BRIDGE_START+BRIDGE_END)*.5,.61,side*RAIL_Z),
+			Vector3(BRIDGE_END-BRIDGE_START,1.32,.11))
+	route.boundaries(self)
+
+func frame_passage(at: Vector3, camera: Camera3D) -> void:
+	# Only the bridge superstructure can fade. It remains solid and casts shadows.
+	var cut := (1.-smoothstep(-1.55,-.25,at.y)) * (1.-smoothstep(1.1,2.2,at.z))
+	bridge_material.set_shader_parameter("reveal",cut)
+	if cut>0:
+		var center=camera.unproject_position(at+camera.basis.y*.84)
+		bridge_material.set_shader_parameter("focus_uv",center/get_viewport().get_visible_rect().size)
 
 func shader(file):
 	var m=ShaderMaterial.new()
@@ -33,7 +82,37 @@ func shader(file):
 const DENSITY=16
 var occlusion=Image.create(44*DENSITY,24*DENSITY,false,Image.FORMAT_R8)
 var bank_material: ShaderMaterial
+# Independent contact intensities for basin, village and upper terraces.
+# This second field extends north past the waterfall. Preserve the original
+# bank map and its UV coordinates for the road and market.
+var terrace_ao:=Image.create(44*DENSITY,32*DENSITY,false,Image.FORMAT_RGB8)
+
+func terrace_contact(p: Vector3,rx: float,rz: float,strength:=.68) -> void:
+	var cx: float=(p.x+20.)*DENSITY
+	var cz: float=(p.z+20.)*DENSITY
+	var layer:=0 if p.y< -1.08 else (2 if p.y>.9 else 1)
+	var sx:=maxf(1.,rx*DENSITY)
+	var sz:=maxf(1.,rz*DENSITY)
+	for z in range(maxi(0,floori(cz-sz)),mini(terrace_ao.get_height(),ceili(cz+sz))):
+		var dz: float=(z+.5-cz)/sz
+		for x in range(maxi(0,floori(cx-sx)),mini(terrace_ao.get_width(),ceili(cx+sx))):
+			var dx: float=(x+.5-cx)/sx
+			var f:=maxf(0.,1.-dx*dx-dz*dz)
+			if f<=0.: continue
+			var col:=terrace_ao.get_pixel(x,z)
+			col[layer]+=(1.-col[layer])*strength*f*f
+			terrace_ao.set_pixel(x,z,col)
+
+func project_feet(at: Vector3,grounded: bool) -> void:
+	var foot:=Vector4(at.x,at.y,at.z,1. if grounded else 0.)
+	bank_material.set_shader_parameter("hero_foot",foot)
+	built_material.set_shader_parameter("hero_foot",foot)
+	bridge_material.set_shader_parameter("hero_foot",foot)
+
 func shade_at(p:Vector3,sx:float,sz:float,weight:=.84):
+	if absf(p.y)>.25:
+		terrace_contact(p,sx,sz,weight)
+		return
 	var cx=(p.x+20.)*DENSITY
 	var cy=(p.z+12.)*DENSITY
 	var rx=maxf(1.,sx*DENSITY)
@@ -49,19 +128,22 @@ func shade_at(p:Vector3,sx:float,sz:float,weight:=.84):
 
 func build():
 	seedgen.seed=199706
+	boundaries()
 	land()
 	house(Vector3(-11,0,-6.25),.22,2.35,0)
 	house(Vector3(-5.05,0,-6.1),-.14,2.34,1)
-	house(Vector3(-.06,0,-7.4),-.36,1.58,2)
+	house(Vector3(-.36,route.HIGH,-15.1),-.12,1.68,2)
 	house(Vector3(13.7,0,-7.4),-.26,1.92,3)
 	bridge()
-	for i in [-14,-13,-8,-7,-2,-1,6,7,8,10,11,12,15,16,17]:
+	for i in [-14,-13,-8,-7,6,7,8,10,11,12,15,16,17]:
 		var p=Vector3(i,0,-4.7+r(-.13,.13))
+		if i in [7,8]: continue
 		if i<0: p.z=-3.86
 		box(p+U*.46,Vector3(.1,1.,.13),WOOD)
 		for h in [.34,.73]:
 			beam(p+U*h,p+Vector3(1,h,0),.085,.085,DARK)
 	for p in [Vector3(-7.8,0,-2.9),Vector3(.12,0,-1.65),Vector3(6,0,-1.62),Vector3(15.8,0,-3.)]:
+		barrier(p+U*1.24,Vector3(.33,2.48,.33))
 		shade_at(p,.74,.55)
 		box(p+U*1.24,Vector3(.12,2.48,.12),DARK)
 		box(p+U*2.24,Vector3(1.1,.11,.15),WOOD)
@@ -70,31 +152,31 @@ func build():
 	flush("Lanterns")
 	woods()
 	field()
+	route.build(self)
+	ridge.build(self)
 	street()
 	undergrowth()
 	petals()
+	mirror_pool.build(self)
 	bank_material.set_shader_parameter("contacts",ImageTexture.create_from_image(occlusion))
+	var baked:=ImageTexture.create_from_image(terrace_ao)
+	for mat in [bank_material,built_material,bridge_material]:
+		mat.set_shader_parameter("terrace_contacts",baked)
 
 func land():
-	for sign_x in [-1,1]:
-		for j in range(-32,24):
-			var z=j*.5
-			var p=[]
-			for zz in [z,z+.5]:
-				var x=stream(zz)
-				for d in [1.38,1.9,2.27,3.,9.,30.]:
-					var y=-.92 if d<1.5 else (-.18 if d<2.0 else 0.)
-					if zz< -10: y-=.12*(zz+10)**2
-					p.append(Vector3(x+d*sign_x,y,zz))
-			for i in 5:
-				if sign_x==1: quad(p[i],p[i+1],p[i+7],p[i+6],Color.WHITE)
-				else: quad(p[i+1],p[i],p[i+6],p[i+7],Color.WHITE)
+	# The west bank is cut away around the stair well. No hidden plane under the span.
+	for rect in route.banks():
+		var a=Vector3(rect.position.x,0,rect.position.y)
+		var dx=Vector3.RIGHT*rect.size.x
+		var dz=Vector3.BACK*rect.size.y
+		quad(a,a+dx,a+dx+dz,a+dz,Color.WHITE)
 	var dirt=shader("meadow")
 	bank_material=dirt
 	for key in ["earth","turf","paving","moss"]:
 		dirt.set_shader_parameter(key,load("res://art/tiles/%s.png"%key))
-	flush("Banks",dirt,false)
-	quad(Vector3(-.8,-.35,-13),Vector3(6.8,-.35,-13),Vector3(6.8,-.35,11),Vector3(-.8,-.35,11),Color.WHITE)
+	var banks=flush("Banks",dirt,false)
+	floor_surface("BankFloor",banks.mesh.create_trimesh_shape())
+	quad(Vector3(-4,route.WATER,-23),Vector3(6.8,route.WATER,-23),Vector3(6.8,route.WATER,15),Vector3(-4,route.WATER,15),Color.WHITE)
 	var river=shader("water")
 	river.set_shader_parameter("stones",preload("res://art/tiles/slate.png"))
 	flush("Stream",river,false)
@@ -244,15 +326,21 @@ func house(pos,angle,w,kind):
 
 func bridge():
 	for x0 in [.52,5.48]: shade_at(Vector3(x0,0,0),1.24,1.94,.86)
-	for i in 28:
-		var x=.2+i*.2
+	var faces := PackedVector3Array()
+	for i in PLANKS:
+		var x=BRIDGE_START+i*PLANK_LENGTH
 		var h=deck(x)
-		var h2=deck(x+.2)
+		var h2=deck(x+PLANK_LENGTH)
+		# Continuous walking surface across the seams between visible planks.
+		var a=Vector3(x,h,-RAIL_Z)
+		var b=Vector3(x+PLANK_LENGTH,h2,-RAIL_Z)
+		var across=Vector3.BACK*RAIL_Z*2.
+		faces.append_array(PackedVector3Array([a,b,b+across,a,b+across,a+across]))
 		finish=Finish.PLANK
 		beam(Vector3(x+.005,h-.085,0),Vector3(x+.195,h2-.085,0),2.56,.15,WOOD.lightened(r(.04,.23)))
 		finish=Finish.WOOD
 		for s in [-1,1]:
-			var p=Vector3(x,h,1.22*s)
+			var p=Vector3(x,h,RAIL_Z*s)
 			if i%2==1:
 				finish=Finish.BRONZE
 				gem(p+Vector3(.095,.007,-s*.21),Vector3(.03,.013,.03),DARK,7)
@@ -260,11 +348,12 @@ func bridge():
 			if i%4:
 				box(p+U*.36,Vector3(.052,.42,.052),RED)
 			for y in [-.18,.13,.57]:
-				beam(p+U*y,Vector3(x+.2,h2+y,1.22*s),.11,.095,RED if y>0 else DARK)
+				beam(p+U*y,Vector3(x+PLANK_LENGTH,h2+y,RAIL_Z*s),.11,.095,RED if y>0 else DARK)
 	for i in 8:
 		for s in [-1,1]:
-			var x=.2+i*.8
-			var p=Vector3(x,deck(x),1.22*s)
+			var x=BRIDGE_START+i*4*PLANK_LENGTH
+			var p=Vector3(x,deck(x),RAIL_Z*s)
+			terrace_contact(p,.42,.38,.82)
 			box(p+U*.1,Vector3(.14,1.24,.14),DARK)
 			for y in [.13,.51]:
 				box(p+U*y,Vector3(.198,.068,.198),RED)
@@ -272,15 +361,19 @@ func bridge():
 			for y in [.165,.46,.65]: box(p+U*y,Vector3(.166,.035,.166),GOLD)
 			gem(p+U*.758,Vector3(.086,.126,.086),Color("b28043"),10)
 			finish=Finish.WOOD
-	flush("MoonBridge")
+	bridge_material=built_material.duplicate()
+	flush("MoonBridge",bridge_material)
+	var surface := ConcavePolygonShape3D.new()
+	surface.set_faces(faces)
+	floor_surface("BridgeFloor",surface)
 
 
-func tree(x,z,h,type,shade=1.0):
-	shade_at(Vector3(x,0,z),h*.28,h*.15,.73)
+func tree(x,z,h,type,shade=1.0,ground=0.):
+	shade_at(Vector3(x,ground,z),h*.28,h*.15,.73)
 	var sprite=Sprite3D.new()
 	sprite.texture=load("res://art/idle-%d.png"%type)
 	sprite.pixel_size=h/610.
-	sprite.position=Vector3(x,h*.515-.08,z)
+	sprite.position=Vector3(x,ground+h*.515-.08,z)
 	sprite.flip_h=seedgen.randi()%2==1
 	sprite.modulate=Color(.92*shade,.88*shade,.87*shade,1)
 	if type==3:
@@ -296,15 +389,15 @@ func tree(x,z,h,type,shade=1.0):
 func woods():
 	for i in 29:
 		var x=i*1.7-22
-		tree(x,r(-14,-11),r(3.,7.),[2,3,2,4][i%4],r(.65,.91))
-	for p in [[-13.7,-4.27,7,2],[-8.26,-4.57,5.6,1],[-2.08,-4.42,5.18,1],[1.2,-9.33,5.8,4],[5.92,-6.65,5.92,2],[9.75,-7.82,4.87,4],[16.34,-4.32,6.69,1],[19.65,-2.75,6,2],[-17.34,1.36,6,3]]:
+		tree(x,r(-21,-18) if x> -4 and x<11 else r(-14,-11),r(3.,7.),[2,3,2,4][i%4],r(.65,.91))
+	for p in [[-13.7,-4.27,7,2],[-8.26,-4.57,5.6,1],[-3.97,-5.4,4.85,1],[10.82,-11.83,7.2,4],[5.7,-6.38,3.1,2],[11.45,-7.82,5.87,4],[16.34,-4.32,6.69,1],[19.65,-2.75,6,2],[-17.34,1.36,6,3]]:
 		tree(p[0],p[1],p[2],p[3])
 	for i in 16:
-		var x=r(6.25,11.3) if i<8 else r(16.5,21)
+		var x=r(10.53,12.3) if i<8 else r(16.5,21)
 		tree(x,r(-9,-5.3),r(4.,7.),3,r(.62,1.))
 	finish=Finish.BAMBOO
 	for i in 64:
-		var p=Vector3(r(6.4,11.65) if i<44 else r(16.2,18.),0,r(-6.2,-4.1))
+		var p=Vector3(r(9.87,11.75) if i<44 else r(16.2,18.),0,r(-6.2,-4.1))
 		shade_at(p,.53,.55,.83)
 		var v=Vector3(r(-.21,.21),1,r(-.08,.08))
 		var col=Color("316955").lerp(Color("92ae4e"),r(0.,.86))
@@ -321,10 +414,10 @@ func woods():
 
 func field():
 	finish=Finish.ROCK
-	for i in 245:
+	for i in 105:
 		var z=r(-10.,8.)
 		var x=stream(z)+(1 if i%2 else -1)*r(1.45,2.32)
-		if absf(z)<1.4: continue
+		if absf(z)<1.4 or x<5.5: continue
 		var s=r(.07,.48)
 		shade_at(Vector3(x,0,z),s*1.91,s*1.6)
 		gem(Vector3(x,-.24,z),Vector3(s*1.27,s,s*.82),Color("536669").lightened(r(0.,.22)),6,true)
@@ -333,18 +426,18 @@ func field():
 		var z=r(4.5,8.) if i%2==0 else r(-5.5,-3.75)
 		var s=r(.09,.6)
 		shade_at(Vector3(x,0,z),s*1.65,s*1.32)
-		if absf(x-stream(z))>2.25: gem(Vector3(x,.04,z),Vector3(s,s*.76,s*.73),Color("455e5c").lightened(r(0.,.22)),6,true)
+		if not route.cleared(x,z) and absf(x-stream(z))>2.25: gem(Vector3(x,.04,z),Vector3(s,s*.76,s*.73),Color("455e5c").lightened(r(0.,.22)),6,true)
 	for i in 580:
 		var x=r(-14.,18.)
 		var z=.63*sin((x-3)*.51)+r(-1.57,1.57)
-		if absf(x-stream(z))<2.3: continue
+		if route.cleared(x,z) or absf(x-stream(z))<2.3: continue
 		var s=r(.009,.046)
 		gem(Vector3(x,0,z),Vector3(s,.024,s*.75),Color("ad8865").lightened(r(0.,.39)),4)
 	flush("Stones")
 	for i in 8500:
 		var x=r(-16.,19.)
 		var z=r(-5.6,7.8)
-		if absf(x-stream(z))<2.15: continue
+		if route.cleared(x,z) or absf(x-stream(z))<2.15: continue
 		var distance=absf(z-.63*sin((x-3.)*.51))
 		distance=minf(distance,Vector2((x-11.)*.67,z-.1).length()-1.65)
 		distance=minf(distance,Vector2((x+3.4)*.72,z+1.).length()-.58)
@@ -408,6 +501,7 @@ func street():
 	for i in 550:
 		var x=[-8.26,-2.08,16.34][i%3]+r(-3.,3.)
 		var p=Vector3(x,.038,r(-3.6,1.8))
+		if route.cleared(p.x,p.z): continue
 		var s=r(.012,.042)
 		quad(p-Vector3.RIGHT*s,p-Vector3.BACK*s*.65,p+Vector3.RIGHT*s,p+Vector3.BACK*s*.65,Color("ff8f90").lightened(r(0.,.54)))
 	flush("Courtyard",null,false)
@@ -416,24 +510,27 @@ func street():
 	market(2,Vector3(-10.3,.04,-3.76),1.03,true)
 	market(3,Vector3(-9.,.04,-3.72),1.5,true)
 	market(3,Vector3(14.5,.03,-4.16),1.66)
-	for p in [Vector3(-7.88,0,-3.23),Vector3(-2.08,0,-3.14),Vector3(-4.,0,4.6),Vector3(.45,0,2.52),Vector3(5.66,0,2.69),Vector3(7.51,0,-3.95),Vector3(12.1,0,-4.16),Vector3(14.75,0,4.59),Vector3(-11.86,0,4.38)]:
+	for p in [Vector3(-7.88,0,-3.23),Vector3(-2.86,0,-3.16),Vector3(-6.46,0,4.6),Vector3(-.06,0,2.52),Vector3(5.66,0,2.69),Vector3(9.81,0,-3.95),Vector3(12.1,0,-4.16),Vector3(14.75,0,4.59),Vector3(-11.86,0,4.38)]:
 		market(4,p,r(.82,1.31),p.x>0)
 	var halo=shader("lantern")
-	for p in lanterns:
-		var glow=MeshInstance3D.new()
-		glow.mesh=QuadMesh.new()
-		glow.mesh.size=Vector2.ONE*1.63
-		glow.position=p+Vector3(.0,.23,.34)
-		glow.rotation_degrees.x=-25
-		glow.material_override=halo
-		glow.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		add_child(glow)
-		if p.z> -2.:
+	var glow=MultiMeshInstance3D.new()
+	glow.multimesh=MultiMesh.new()
+	glow.multimesh.transform_format=MultiMesh.TRANSFORM_3D
+	glow.multimesh.mesh=QuadMesh.new()
+	glow.multimesh.mesh.size=Vector2.ONE*1.63
+	glow.multimesh.instance_count=lanterns.size()
+	glow.material_override=halo
+	glow.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(glow)
+	for i in lanterns.size():
+		var p=lanterns[i]
+		glow.multimesh.set_instance_transform(i,Transform3D(Basis.IDENTITY,p))
+		if p.z> -2. or (p.y>2.5 and p.x>0. and p.z< -9.) or (p.z< -6.5 and p.x>6.):
 			var light=OmniLight3D.new()
 			light.position=p
 			light.light_color=Color("ff9e47")
 			light.omni_range=3.86
-			light.light_energy=1.18
+			light.light_energy=1.12
 			add_child(light)
 
 func undergrowth():
@@ -446,16 +543,16 @@ func undergrowth():
 			if absf(z)<1.62: continue
 			var type=seedgen.randi_range(0,3)
 			var x=stream(z)+side*r(1.74,2.19)
-			stands[type].append(Vector4(x,-.225,z,r(.57,1.25)))
+			if x>5.5: stands[type].append(Vector4(x,-.07,z,r(.57,1.25)))
 		for i in 22:
 			var x=side*r(.18,16.3)+2.
 			var z=r(-4.5,-3.61) if side==1 else r(4.42,6.34)
-			if absf(x-stream(z))<2.35: continue
+			if route.cleared(x,z) or absf(x-stream(z))<2.35: continue
 			stands[[0,2,3][i%3]].append(Vector4(x,-.035,z,r(.58,1.62)))
 	for i in 138:
 		var x=r(-14.,17.)
 		var z=r(-3.84,6.5)
-		if absf(x-stream(z))<2.52 or absf(z-.63*sin((x-3.)*.51))<1.5: continue
+		if route.cleared(x,z) or absf(x-stream(z))<2.52 or absf(z-.63*sin((x-3.)*.51))<1.5: continue
 		if x>6. and z<3.95: continue
 		if x<0. and z<0. and z> -2.58: continue
 		if absf(x+9.5)<1.: continue
@@ -469,8 +566,9 @@ func undergrowth():
 		for j in 12:
 			var x=1.65+side*r(1.3,15.4)
 			var z=r(5.47,8.8)
-			if absf(x-stream(z))>2.43:
+			if not route.cleared(x,z) and absf(x-stream(z))>2.43:
 				stands[j%4].append(Vector4(x,-.01,z,r(1.03,2.3)))
+	route.plant_banks(self,stands)
 	for kind in 4:
 		var group=MultiMeshInstance3D.new()
 		var tex=load("res://art/tiles/plant%d.png"%kind)
@@ -505,7 +603,7 @@ func petals():
 			var at=base+Vector2(r(-1.7,1.72),r(-.55,.74))
 			for i in 7:
 				var pos=at+Vector2(r(-.4,.4),r(-.36,.36))
-				if absf(pos.x-stream(pos.y))<2.35: continue
+				if route.cleared(pos.x,pos.y) or absf(pos.x-stream(pos.y))<2.35: continue
 				var center=Vector3(pos.x,.012,pos.y)
 				var dx=Vector3.RIGHT.rotated(U,r(0.,TAU))*r(.02,.055)
 				var dz=dx.cross(U)*.54
@@ -523,7 +621,7 @@ func petals():
 		var x=r(-14.,17.)
 		var z=r(-4.05,6.17)
 		var size=r(.41,1.27)
-		batch.set_instance_transform(j,Transform3D(Basis.IDENTITY.scaled(Vector3.ONE*size),Vector3(x,0,z)))
+		batch.set_instance_transform(j,Transform3D(Basis.IDENTITY.scaled(Vector3.ONE*size),Vector3(x,route.LOW if x>.7 and x<5.5 else 0.,z)))
 		batch.set_instance_custom_data(j,Color(r(0.,1.),r(0.,1.),r(0.,1.),float(x>6. and x<13.)))
 	petals_in_air.multimesh=batch
 	petals_in_air.material_override=shader("petals")

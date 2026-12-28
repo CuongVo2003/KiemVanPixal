@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/campaign/regions/outer_grove.gd" id="1"]
+
+[node name="NgoaiViThanhTruc" type="Node3D"]
+script = ExtResource("1")
+region_id = "outer_grove"
+title = "Thanh Trúc · Ngoại vi"
+encounter = "grey_wolf"
+arena = Rect2(2.85,-9.51,8.58,6.58)
+detection = Rect2(3.32,-9.96,8.81,5.56)
+spawns = {"west":Vector3(-12.4,0,0),"east":Vector3(12.51,0,0),"wolf":Vector3(8.75,0,-7.42),"retry":Vector3(5,0,-0.55)}
+exits = {"village":{"at":Vector3(-14.85,0,0),"target":"truc_khe","spawn":"gate","text":"Về Trúc Khê thôn"},"inner":{"at":Vector3(14.9,0,0),"target":"thanh_truc","spawn":"west","text":"Vào nội vi rừng"}}
+residents = {}
+plants = {"lotus":Vector3(-8.48,0,3.31),"mist":Vector3(-0.12,0,-4.22),"meadow":Vector3(3.94,0,2.42),"hollow":Vector3(10.3,0,-8.86)}
+signs = {
+ "reedbed":{"at":Vector3(-7.08,0,3.24),"lesson":true},
+ "ledger":{"at":Vector3(-3.32,0,-2.07),"lesson":true},
+ "sluice":{"at":Vector3(11.62,0,2.79),"lesson":true},
+ "cap_oak":{"at":Vector3(-10.12,0,-1.61),"hidden":true,"collect":true,"text":"Hái nấm vàng"},
+ "cap_pine":{"at":Vector3(-6.25,0,-2.85),"hidden":true,"collect":true,"text":"Hái nấm vàng"},
+ "cap_bank":{"at":Vector3(9.58,0,3.36),"hidden":true,"collect":true,"text":"Hái nấm vàng"},
+ "recipe":{"at":Vector3(-3.22,0,-2.93),"hidden":true,"collect":true,"text":"Nhặt đơn thuốc"},
+ "cord":{"at":Vector3(-1.46,0,-2.8),"hidden":true,"collect":true,"text":"Lấy dây mây"},
+ "den":{"at":Vector3(4.65,0,-2.22),"text":"Xem cọc gỗ"}
+}
+walkable = Array[Rect2]([Rect2(-15.6,-4.65,31.2,8.99),Rect2(2.29,-10,9.76,5.5)])

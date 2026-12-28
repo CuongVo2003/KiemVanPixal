@@ -1,0 +1,17 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://game/campaign/regions/outer_court.gd" id="1"]
+[node name="ThanhVanNgoaiMon" type="Node3D"]
+script = ExtResource("1")
+region_id = "outer_court"
+title = "Thanh Vân · Ngoại môn"
+spawns = {"landing":Vector3(-13.45,0,0)}
+exits = {"to_village":{"at":Vector3(-15.8,0,0),"target":"truc_khe","spawn":"from_court","text":"Về Trúc Khê thôn"}}
+residents = {"elder":Vector3(-3.25,0,-1.62),"steward":Vector3(7.4,0,-1.25)}
+plants = {"jade_leaf":Vector3(12.48,0,2.74),"green_tip":Vector3(15.1,0,2.42),"pine_herb":Vector3(-9.14,0,-2.66)}
+signs = {
+ "trial_lamp":{"at":Vector3(0,0,-0.58),"text":"Xem đèn thử khí"},
+ "roster":{"at":Vector3(9.6,0,-2.25),"text":"Đọc bảng việc"},
+ "west_light":{"at":Vector3(-11,0,2.92),"text":"Châm đèn tây"},
+ "east_light":{"at":Vector3(8,0,2.92),"text":"Châm đèn đông"}
+}
+walkable = Array[Rect2]([Rect2(-16.6,-3.93,33.2,8.04)])
